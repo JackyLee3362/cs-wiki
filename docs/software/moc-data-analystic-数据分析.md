@@ -8,7 +8,6 @@ tags:
 description:
 ---
 
-
 ## Gopup
 
 gopup 数据接口
@@ -22,4 +21,5 @@ gopup 数据接口
 ## 参考资料
 
 - [徐小夕 的想法: 太牛了!安利一款 6w 标 🌟 的数据分析项目 | - 知乎](https://www.zhihu.com/pin/1846144122118868992)
+  - [apache/superset: Apache Superset is a Data Visualization and Data Exploration Platform](https://github.com/apache/superset)
 - [学习了几个月的深度学习，感觉几乎全是实验，有没多少有深度的东西，因此感觉对长期发展不利，应该怎么办？ - 知乎](https://www.zhihu.com/question/599355386/answer/3015113479)
