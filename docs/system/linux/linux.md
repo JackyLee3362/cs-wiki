@@ -102,3 +102,5 @@ comment: true
 - [invalid s - 通过让文件无法删除和修改能做到防止或者发现一直在改变的文件被篡改吗？ - 知乎](https://www.zhihu.com/question/1923724434520379802/answer/1923878270190977215)
   - 概要: 可以，而且完全可以公开，没有任何人能针对你——你甚至都不需要自己编程。 Linux 下有个 openssl 套件，你可以用它来搞一个自己的证书签发体系： Linux 中 CA 的创建，公钥私钥以及文件加密-阿里云开发者社区 这套玩意儿的技术原理，我做过很多科普了： 西方机构吊销了俄罗斯的 HTTPS 证书有什么影响吗？ 这里还有一窝： https://www.zhihu.com/people/s.invalid/search?keyword=%E5%85%AC%E9%92%A5%E7%AE%97%E6%B3%95&amp;pathBefore=%2Fpeople%2Fs.invalid 当然，鉴于你这个需求太简单，没必要搞足一整套。 这里我按你“没有编程能力也没有自己的服务器…
   - 点赞: 88
+
+- [家长们，你们认为孩子沉迷游戏严重还是沉迷 Linux 严重呢？](https://www.zhihu.com/question/668039071/answer/3965095186)
