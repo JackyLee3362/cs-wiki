@@ -1,0 +1,2 @@
+{{- $kind := cond (eq .AlertType "info") "note" .AlertType -}}
+{{- partial "components/github-style-alert.html" (dict "content" .Text "alertType" $kind "alertTitle" .AlertTitle "alertSign" .AlertSign) -}}

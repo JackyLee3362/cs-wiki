@@ -22,18 +22,20 @@ jobs:
       checksum: ${{ steps.package.outputs.checksum }}
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-python@v5
         with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: site/package-lock.json
-      - name: Install, test and build the site
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: site/requirements.txt
+      - uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3.3.0
+        with:
+          hugo-version: '0.170.0'
+          extended: true
+      - name: Test, build and verify the site
         working-directory: site
         run: |
-          npm ci
-          npm test
-          npm run build
-          npm run verify
+          python3 -m pip install -r requirements.txt
+          make check
       - id: package
         run: |
           tar -C site/dist -czf wiki.tar.gz .
@@ -86,9 +88,11 @@ jobs:
           trap 'rm -rf "$stage"; rm -f "$archive"' EXIT
           echo "$2  $archive" | sha256sum -c -
           tar -xzf "$archive" -C "$stage"
-          for file in index.html overview/index.html pagefind/pagefind-entry.json; do
+          for file in index.html overview/index.html sitemap.xml; do
             test -s "$stage/$file"
           done
+          search=("$stage"/zh-cn.search-data.*.json)
+          test "${#search[@]}" -eq 1 && test -s "${search[0]}" || exit 1
           test -s "$live/index.html"
           backup=$(mktemp -d "$state/backup.XXXXXXXX")
           rsync -a "$live/" "$backup/"

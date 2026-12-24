@@ -1,0 +1,12 @@
+{{- /* Allow Chinese labels in math. Repair two invisible characters in older notes. */ -}}
+{{- $tex := replace (replace .Inner "\u200b" "") "\u000crac{" "\\frac{" -}}
+{{- $opts := dict "output" "htmlAndMathml" "displayMode" (eq .Type "block") "strict" "ignore" -}}
+{{- with try (transform.ToMath $tex $opts) -}}
+  {{- with .Err -}}
+    {{- warnf "%s: %s" $.Page.Params.source . -}}
+    <code>{{ $tex }}</code>
+  {{- else -}}
+    {{- .Value -}}
+    {{- $.Page.Store.Set "hasMath" true -}}
+  {{- end -}}
+{{- end -}}

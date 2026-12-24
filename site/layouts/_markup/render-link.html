@@ -1,0 +1,11 @@
+{{- $dest := .Destination -}}
+{{- with .Page.Params.source -}}
+  {{- with index hugo.Data.links . -}}
+    {{- if isset . $dest }}{{ $dest = index . $dest }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- if or (not $dest) (findRE "(?i)^(local|file):" $dest) -}}
+  {{- .Text | safeHTML -}}
+{{- else -}}
+  <a href="{{ $dest }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if hasPrefix $dest "http" }} target="_blank" rel="noopener"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- end -}}

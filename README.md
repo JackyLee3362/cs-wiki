@@ -2,37 +2,36 @@
 
 [访问知识库网站](https://wiki.jackylee.top) · [GitHub 项目](https://github.com/jackylee3362/cs-wiki) · [项目架构](ARCHITECTURE.md) · [贡献指南](CONTRIBUTING.md)
 
-在 `docs/` 编写 Markdown，由 [Astro](https://astro.build/) 和 [Starlight](https://starlight.astro.build/) 生成中文静态网站，使用 [Pagefind](https://pagefind.app/) 提供站内搜索。
+在 `docs/` 编写普通 Markdown，由 [Hugo](https://gohugo.io/) 和 [Hextra](https://imfing.github.io/hextra/) 生成静态网站。首页、侧栏、主题切换和搜索使用 Hextra 自带组件，公开站点只需静态文件服务器。
 
 ## 本地开发
 
-日常写作只需编辑 `docs/`。本地开发和构建使用 Node.js 24，依赖由 `site/package-lock.json` 锁定。首次运行或锁文件变化时执行 `npm ci`。
+安装 Hugo（CI 使用 0.170.0）、Python 3.9 或更新版、Git、Make、curl、tar 和 shasum。macOS 可用 `brew install hugo` 安装 Hugo。在仓库根目录运行以下命令。
 
 ```sh
-cd site
-npm ci
-npm run dev
+make -C site setup
+make -C site dev
 ```
 
-浏览器打开终端提示的本机地址。开发模式包含草稿，请勿将开发服务暴露到公网。搜索需要生产索引，停止开发服务后，在 `site/` 中运行以下命令。
+首次运行或 [Python 依赖](site/requirements.txt) 变化后执行 `setup`。首次构建会下载并核对 Hextra 0.13.0、FlexSearch 和 KaTeX，开发预览和包含图表的构建还会下载 Mermaid。依赖保留在本地，构建无需 Node.js、npm 或 Go。
+
+打开 [本地写作预览](http://127.0.0.1:1313/)，保存笔记后自动刷新。开发模式包含草稿，服务仅监听本机。生产构建和预览使用以下命令。
 
 ```sh
-npm test
-npm run build
-npm run verify
-npm run preview
+make -C site check
+make -C site preview
 ```
 
-本地修改正文后页面会自动刷新，新增、改名、改分类或草稿状态时会重启开发服务。生产预览使用 `site/dist/`，请用首页、文档总览、中文路径及搜索结果检查发布效果。修改内容后重新构建再验证。
+`check` 依次执行单测、生产构建和产物验证。[生产预览](http://127.0.0.1:4678/) 使用 `site/dist/`，修改内容后需重新构建。端口已占用时使用 `make -C site preview PORT=4680`。
 
 ## 内容维护
 
-只在 `docs/` 写正文，无需 MDX。修改和新增条目按[贡献指南](CONTRIBUTING.md)填写元数据、链接和引用。`site/src/content/docs/`、`site/.wiki/` 由工具自动生成，手动改动会在重新生成时丢失。只发布 `site/dist/`，不要将生成的 Markdown、内部清单和报告同步到网站。
+只在 `docs/` 写正文，按[贡献指南](CONTRIBUTING.md)填写元数据、链接和引用。构建会自动生成 `site/.wiki/` 或 `site/.wiki-dev/` 中的 Hugo 输入。只发布 `site/dist/`。
 
-- 首页使用 Starlight 内置的 `splash` 布局和 `hero` 标题区。点击「进入知识库」打开总览 `/overview/`，也可以直接选择分类。使用顶部搜索或 Ctrl/Cmd + K 查询中英文内容。
+- 首页使用 Hextra 默认布局与卡片。点击「进入知识库」打开总览 `/overview/`，也可从六个主题进入。使用顶部搜索或 Ctrl/Cmd + K 查询中英文内容。
 - `docs/theory/` 汇集基础课程和按主题归档的概念。顶部「基础」提供数据结构、计算机网络、计算机组成原理、操作系统和数据库原理入口。用 `_category_.json` 配置章节中文名和顺序。
 - `docs/lang/` 按语言组织，`docs/solution/self-hosted/` 按应用整理 compose.yaml、启动、备份恢复、运维和踩坑记录，`docs/work/` 记录工作中遇到的问题。生产导航排除没有公开页面的分组。
-- 站内引用写成 `[数据库原理](docs/theory/database/index.md)`。构建时按源文件解析为网页地址。目标缺失或在生产中指向草稿时保留链接文字。`link-migration-report.json` 记录历史迁移中待核对的目标和候选文件。
+- 站内引用写成 `[数据库原理](docs/theory/database/index.md)`。构建时按源文件解析为网页地址。目标缺失或在生产中指向草稿时保留链接文字。生产构建后在 `site/.wiki/links.json` 核查链接。
 - 历史笔记嵌入已转为跳转链接。代码块、行内代码和模板示例里的双链保持原样。`local://` 图片依赖本机文件，迁移不会自动补齐。`cache/` 不参与站点构建。
 
 ### 收集与分流
@@ -43,7 +42,7 @@ npm run preview
 
 ## 部署
 
-首次切换前核对[线上与新站的网址差异](projects/astro-starlight/URL-DIFF.md)。发布任务会删除新制品中不存在的旧文件。
+发布前核对站点地图和产物校验结果。发布任务会删除新制品中不存在的旧文件。
 
 [GitHub Actions](.github/workflows/wiki.yml) 在面向 main 的 PR 中测试、构建、验证并保存制品，不访问 VPS。推送到 main 或在 main 手动触发工作流时，发布任务下载本次验证通过的 `wiki-build` 制品并核对 SHA-256。制品保留 7 天。
 

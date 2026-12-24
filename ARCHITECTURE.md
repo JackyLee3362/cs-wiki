@@ -79,13 +79,14 @@ wiki 不重复维护比较结论或完整实践流程；compare 不复制工具�
 
 首页、顶部菜单、总览和侧栏共用六个主题。基础沿用 `theory/` 的课程目录、入口和顺序。开发包含语言、框架、Git 和开发工具。数据包含 SQL、数据库产品和分析工具。运维包含系统、网络、容器和备份。AI 收录工具、工作流和模型资料。应用包含浏览器、笔记、文件和影音工具。
 
-[分类规则](site/tools/topics.mjs)按源文件路径匹配，具体文件优先于目录，子目录优先于父目录。新增文章沿用所在目录的主题。例如 `lang/` 归开发，`lang/sql/` 归数据，`theory/database/` 仍在基础。分组只影响导航，不改变文章地址。空分组自动隐藏，只有一篇文章时总览和顶部菜单直接链接到文章。
+[分类规则](site/tools/navigation.py)按源文件路径匹配，具体文件优先于目录，子目录优先于父目录。新增文章沿用所在目录的主题。例如 `lang/` 归开发，`lang/sql/` 归数据，`theory/database/` 仍在基础。分组只影响导航，不改变文章地址。空分组自动隐藏，只有一篇文章时总览和顶部菜单直接链接到文章。
 
 ## 站点生成与发布
 
-- `docs/` 是唯一正文目录。站点构建独立放在 [site/](site/package.json)。本地与 CI 都在该目录使用 Node.js 24 和同一份 [依赖锁文件](site/package-lock.json)。
-- [生成器](site/tools/prepare.mjs)按[内容规则](site/tools/content.mjs)读取 YAML、分类配置和实际目录。开发模式展示草稿，生产先过滤再生成。只有被引用的本地图片随对应文档进入生成目录。正文只改动时开发服务更新单页，路径、可见性和导航变化会触发重建。
-- [站点配置](site/astro.config.mjs)启用 Starlight、中文搜索、数学公式和按需图表。[链接插件](site/tools/markdown.mjs)将项目路径转换成最终网址。[导航](site/src/navigation.ts)按栏目和课程收起无关分组。当前存在的 `software/`、`system/` 等目录按实收录。上面的分类规划不作为公开页面清单。
+- `docs/` 是唯一正文目录。[构建入口](site/Makefile)调用 [Python 预处理](site/tools/prepare.py)和 [Hugo](site/hugo.yaml)。[主题与静态库](site/tools/dependencies.sh)按固定版本获取，校验后缓存在本地。
+- [内容解析](site/tools/content.py)读取 YAML 和原始标题。[链接解析](site/tools/links.py)根据全部源文件识别草稿、歧义和历史缺失，公开构建只输出可见页面并复制所需图片。
+- Hugo 会把包含 `index.md` 的目录作为叶子包。为保留原文档目录和网址，生成器按课程和主题分组，在临时目录中生成独立页面及章节 `_index.md`，为每篇文章指定原来的 `url` 和顺序。生产输入放在 `site/.wiki/`，包含草稿的开发输入放在 `site/.wiki-dev/`。
+- 首页和文档直接使用 Hextra 的默认布局及样式。渲染钩子负责链接、图片、公式、提示块和标签入口。搜索使用主题自带 FlexSearch，按公开正文构建索引，包含只有标题的笔记。
 - `/` 展示独立首页，`/overview/` 对应总览。计算机网络和计算机组成原理的旧地址保留专题正文，课程目录使用 `/chapters/` 子路径。操作系统旧地址保留课程目录，同名正文使用 `/theory/operating-system/operating-system/`。变更路径时核对当前线上对应的内容和锚点。
-- [产物验证](site/tools/verify.mjs)核对公开文档、导航可达性、页面资源、片段、站点地图和 Pagefind 索引数。历史缺失项按来源和目标逐条对照 [已知清单](site/tests/known-missing.json)，新增缺失会阻止发布。排查使用本地的 `site/.wiki/links.json`。修复后同步移除对应记录。
+- [产物验证](site/tools/verify.py)核对公开文档、导航可达性、页面资源、片段、站点地图和 FlexSearch 索引中的文章地址。历史缺失项按来源和目标逐条对照 [已知清单](site/tests/known-missing.json)，新增缺失会阻止发布。排查使用本地的 `site/.wiki/links.json`。修复后同步移除对应记录。
 - [发布工作流](.github/workflows/wiki.yml)只打包 `site/dist/`。本地预览、发布和恢复步骤见 [README](README.md)。

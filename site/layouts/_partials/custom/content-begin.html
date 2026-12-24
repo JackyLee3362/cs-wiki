@@ -1,0 +1,21 @@
+{{- $id := .Params.wikiid | default "" -}}
+{{- $wiki := hugo.Data.wiki -}}
+{{ if eq $id "tags" }}
+  {{ range $wiki.tags }}<a href="/{{ .id }}/">{{ .label }} ({{ len .pages }})</a> {{ end }}
+{{ else if hasPrefix $id "tags/" }}
+  {{ range where $wiki.tags "id" $id }}
+    <p><a href="/tags/">全部标签</a> / {{ .label }} · {{ len .pages }} 篇</p>
+    <ul>
+      {{ range .pages }}<li><a href="/{{ . }}/">{{ index $wiki.titles . }}</a></li>{{ end }}
+    </ul>
+  {{ end }}
+{{ else if eq $id "search" }}
+  {{ partial "components/search-trigger.html" (dict "icon" "") }}
+{{ else }}
+  {{ with .Params.companion }}
+    <p><a href="/{{ . }}/">阅读《{{ index $wiki.titles . }}》专题笔记 →</a></p>
+  {{ end }}
+  {{ if .Params.tags }}
+    <p>{{ range where $wiki.tags "pages" "intersect" (slice $id) }}<a href="/{{ .id }}/">#{{ .label }}</a> {{ end }}</p>
+  {{ end }}
+{{ end }}

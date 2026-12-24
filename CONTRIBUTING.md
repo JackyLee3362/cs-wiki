@@ -11,7 +11,7 @@
 
 ## 内容写法
 
-- 在 `docs/` 编辑普通 Markdown，不在正文引入站点专属组件。`site/src/content/docs/`、`site/.wiki/` 和 `site/dist/` 都由构建工具生成，请勿直接编辑。
+- 在 `docs/` 编辑普通 Markdown，不在正文引入站点专属组件。`site/.wiki/`、`site/.wiki-dev/` 和 `site/dist/` 都由构建工具生成，请勿直接编辑。
 - 直写结论、核心原理和最短可用方法，删去铺垫、重复解释与多余示例。
 - 按上手顺序组织内容，优先给出最小可验证示例；章节按需取舍，不凑模板。
 - 示例使用通用名称与占位符，不收录具体主机、专属路径、密码、令牌或私钥。
@@ -36,14 +36,12 @@
 
 1. 找到已有条目及相邻分类，确认修改范围。
 2. 完成内容和必要的索引、链接更新。
-3. 文字修改检查格式与链接。站点或解析逻辑修改运行测试、生产构建和产物验证，涉及页面和搜索时再运行 `npm --prefix site run preview` 预览。
+3. 文字修改检查格式与链接。站点或解析逻辑修改运行测试、生产构建和产物验证，涉及页面和搜索时再运行 `make -C site preview` 预览。
 4. 说明修改文件、验证结果及发布状态；保存源码不表示网站已发布。
 
 ```sh
 git diff --check
-npm --prefix site test
-npm --prefix site run build
-npm --prefix site run verify
+make -C site check
 ```
 
 以上命令按修改影响选择，不要求每次文字修改执行全部检查。

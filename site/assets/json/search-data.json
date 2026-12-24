@@ -1,0 +1,9 @@
+{{- /* Keep title-only entries searchable and omit generated navigation pages. */ -}}
+{{- $index := newScratch -}}
+{{- range .Site.Pages -}}
+  {{- if .Params.source -}}
+    {{- $data := partial "utils/fragments" (dict "context" . "type" "content") -}}
+    {{- $index.Set .RelPermalink (dict "title" .Title "data" $data) -}}
+  {{- end -}}
+{{- end -}}
+{{- $index.Values | jsonify -}}

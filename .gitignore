@@ -25,19 +25,33 @@ TODO.md
 *.pdf
 
 # 本地依赖与构建缓存
-node_modules/
 .env.local
-npm-debug.log*
 
 # AI
 .agents
 
-# Astro / Starlight
-site/.astro/
+# Hugo / Hextra：仅跟踪站点源码，忽略主题、缓存和构建产物
+site/.cache/
+site/.venv/
 site/.wiki/
+site/.wiki-dev/
+site/.hugo_build.lock
+site/themes/
+site/resources/
+site/public/
+site/node_modules/
+site/.astro/
+site/assets/vendor/
+site/static/katex/
+site/**/__pycache__/
 site/dist/
-site/src/content/docs/
-site/*
+site/layouts/*
+# 内容解析和索引入口需要随仓库分发，页面布局使用主题默认值
+!site/layouts/_markup/
+!site/layouts/_shortcodes/
+!site/layouts/_partials/
+site/layouts/_partials/*
+!site/layouts/_partials/custom/
 
 # codegraph
 .codegraph

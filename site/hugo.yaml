@@ -1,0 +1,39 @@
+baseURL: https://wiki.jackylee.top/
+title: 计算机知识库
+theme: hextra
+defaultContentLanguage: zh-cn
+hasCJKLanguage: true
+disablePathToLower: true
+disableKinds: [taxonomy, term, RSS]
+enableRobotsTXT: true
+publishDir: dist
+markup:
+  highlight:
+    noClasses: false
+  goldmark:
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block: [['\[', '\]'], ['$$', '$$']]
+          inline: [['\(', '\)'], ['$', '$']]
+  tableOfContents:
+    startLevel: 2
+    endLevel: 4
+params:
+  description: 计算机基础、开发工具与实践笔记
+  navbar:
+    logo:
+      dark: images/logo-dark.svg
+  search:
+    enable: true
+    type: flexsearch
+    flexsearch:
+      index: content
+      js: vendor/flexsearch.bundle.min.js
+  math:
+    engine: katex
+    katex:
+      base: /katex
+  mermaid:
+    js: vendor/mermaid.min.js
