@@ -39,6 +39,15 @@ class LinksTest(unittest.TestCase):
             "/app/git/?ref=1#特点", "/overview/", "/lang/", "/work/%E4%BE%8B%201/#章",
         ])
 
+    def test_links_between_posts_and_wiki(self):
+        self.pages.extend([
+            {"source": "post/a.md", "id": "post/a", "body": "[语言](docs/lang/index.md) [草稿](./next.md)"},
+            {"source": "post/next.md", "id": "post/next", "draft": True},
+        ])
+        targets, links = self.resolve("[文章](post/a.md#选型)")
+        self.assertEqual(targets, {"post/a.md#选型": "/post/a/#选型"})
+        self.assertEqual([link["kind"] for link in links], ["public", "public", "draft"])
+
     def test_visibility_and_references(self):
         body = "[草稿][note] [错误](docs/missing.md)\n\n[note]: notes.md"
         mapping, _ = self.resolve(body)
@@ -54,10 +63,20 @@ class LinksTest(unittest.TestCase):
         self.assertEqual(links[2]["line"], 2)
 
     def test_unique_suffix_only_for_shorthand(self):
+        self.pages.append({"source": "post/git.md", "id": "post/git"})
         self.assertEqual(self.resolve("[Git](git.md) [指定](docs/git.md)")[0],
                          {"git.md": "/app/git/", "docs/git.md": ""})
         self.pages.append({"source": "docs/other/git.md", "id": "other/git"})
         self.assertEqual(self.resolve("[Git](git.md)")[0]["git.md"], "")
+
+    def test_post_images(self):
+        post = self.docs.parent / "post"
+        post.mkdir()
+        (post / "a.png").write_bytes(b"image")
+        self.pages.append({"source": "post/a.md", "id": "post/a", "body": "![截图](./a.png)"})
+        mapping, _ = prepare_links(self.pages, False, self.docs, self.static)
+        self.assertEqual(mapping["post/a.md"]["./a.png"], "/post/a.png")
+        self.assertEqual((self.static / "post/a.png").read_bytes(), b"image")
 
     def test_local_images(self):
         (self.docs / "图 1.png").write_bytes(b"test")

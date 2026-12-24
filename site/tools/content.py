@@ -23,14 +23,32 @@ MARKDOWN = MarkdownIt("commonmark").enable("table")
 
 
 def route_id(source, slug=None):
-    default = source[5:-3].removesuffix("/index")
+    default = source.removeprefix("docs/").removesuffix(".md").removesuffix("/index")
     route = str(slug if slug is not None else LEGACY.get(source, default)).strip("/")
     route = unicodedata.normalize("NFC", route)
-    if (not source.startswith("docs/") or not source.endswith(".md") or Path(source).name.startswith("_")
+    if (not source.startswith(("docs/", "post/")) or not source.endswith(".md") or Path(source).name.startswith("_")
             or route.endswith("/index") or any(not re.fullmatch(r"[\w-][\w.-]*", p) for p in route.split("/"))
             or route.split("/")[0] in {"index", "tags", "search", "404", "404.html", "pagefind", "_astro"}):
         raise ValueError(f"{source} 无效或保留的路径 {route}")
     return route
+
+
+def tag_terms(labels):
+    """Keep the original tag URLs while preserving the first spelling as the display name."""
+    terms = {}
+    if not isinstance(labels, list):
+        labels = [labels]
+    for label in labels:
+        label = (label or "").strip()
+        if not label:
+            continue
+        words = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1-\2", label)
+        words = re.sub(r"([a-z0-9])([A-Z])", r"\1-\2", words)
+        slug = re.sub(r"[\W_]+", "-", words).strip("-").lower()
+        if not slug:
+            raise ValueError(f"无法生成标签网址 {label}")
+        terms.setdefault(slug, label)
+    return terms
 
 
 def parse_page(source, text):
@@ -48,17 +66,18 @@ def parse_page(source, text):
     draft = meta.get("draft", False)
     if not isinstance(draft, bool):
         raise ValueError(f"{source} draft 必须为布尔值")
-    tags = meta.get("tags") or []
-    if not isinstance(tags, list):
-        tags = [tags]
     return dict(source=source, id=route_id(source, meta.get("slug")), title=title, draft=draft,
-                tags=list(dict.fromkeys(tag.strip() for tag in tags if tag and tag.strip())),
+                tags=tag_terms(meta.get("tags")),
                 position=meta.get("sidebar_position"), description=meta.get("description") or "", body=body)
+
+
+def source_dirs(docs=DOCS):
+    return docs, docs.with_name("post")
 
 
 def read_sources(docs=DOCS):
     pages, categories, routes = [], {}, {}
-    for file in sorted(docs.rglob("*.md")):
+    for file in sorted(file for root in source_dirs(docs) for file in root.rglob("*.md")):
         source = file.relative_to(docs.parent).as_posix()
         if file.is_symlink():
             raise ValueError(f"不支持软链接正文 {source}")
@@ -71,21 +90,6 @@ def read_sources(docs=DOCS):
     for file in docs.rglob("_category_.json"):
         categories[file.parent.relative_to(docs).as_posix()] = json.loads(file.read_text(encoding="utf-8"))
     return pages, categories
-
-
-def collect_tags(pages):
-    tags = {}
-    for page in pages:
-        for label in page["tags"]:
-            words = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1-\2", label)
-            words = re.sub(r"([a-z0-9])([A-Z])", r"\1-\2", words)
-            slug = re.sub(r"[\W_]+", "-", words).strip("-").lower()
-            if not slug:
-                raise ValueError(f"无法生成标签网址 {label}")
-            tag = tags.setdefault(slug, dict(label=label, id="tags/" + slug, pages=[]))
-            if page["id"] not in tag["pages"]:
-                tag["pages"].append(page["id"])
-    return sorted(tags.values(), key=lambda tag: tag["label"].casefold())
 
 
 def render_body(page):

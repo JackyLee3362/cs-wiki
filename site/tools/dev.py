@@ -3,12 +3,12 @@ import subprocess
 import time
 import traceback
 
-from content import DOCS, SITE
+from content import SITE, source_dirs
 from prepare import prepare
 
 
 def snapshot():
-    return {p: p.stat().st_mtime_ns for p in DOCS.rglob("*") if p.is_file()}
+    return {p: p.stat().st_mtime_ns for root in source_dirs() for p in root.rglob("*") if p.is_file()}
 
 
 def main():

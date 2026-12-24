@@ -4,10 +4,29 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from content import collect_tags, parse_page, read_sources, render_body, route_id
+from content import parse_page, read_sources, render_body, route_id
+from navigation import build_navigation
 
 
 class ContentTest(unittest.TestCase):
+    def test_post_routes_and_backup_navigation(self):
+        with TemporaryDirectory() as root:
+            docs = Path(root) / "docs"
+            posts = Path(root) / "post"
+            docs.mkdir()
+            posts.mkdir()
+            (posts / "server-backup-tools.md").write_text("---\ntitle: 服务器备份工具对比与选择\n---\n")
+            (posts / "next.md").write_text("---\ndraft: true\n---\n# 下一篇")
+            pages, categories = read_sources(docs)
+            self.assertEqual([(p["id"], p["draft"]) for p in pages],
+                             [("post/next", True), ("post/server-backup-tools", False)])
+            topics = build_navigation([p for p in pages if not p["draft"]], categories)["topics"]
+            self.assertEqual(topics[0]["label"], "运维")
+            self.assertEqual(topics[0]["groups"][0]["label"], "备份与同步")
+            (docs / "old.md").write_text("---\nslug: /post/server-backup-tools/\n---\n# 重复")
+            with self.assertRaisesRegex(ValueError, "重复路径"):
+                read_sources(docs)
+
     def test_course_and_article_urls(self):
         self.assertEqual(route_id("docs/index.md"), "overview")
         for course in ("computer-network", "computer-organization"):
@@ -34,9 +53,14 @@ class ContentTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 parse_page("docs/test.md", f"---\ndraft: {value}\n---\n# A")
         page = parse_page("docs/x.md", "---\ntags: [macOS, AI, ai, null]\n---\n# 标题")
-        tags = collect_tags([page])
-        self.assertEqual({t["id"] for t in tags}, {"tags/mac-os", "tags/ai"})
-        self.assertTrue(all(t["pages"] == ["x"] for t in tags))
+        self.assertEqual(page["tags"], {"mac-os": "macOS", "ai": "AI"})
+
+    def test_tag_urls_preserve_display_names(self):
+        page = parse_page("post/x.md", "---\ntags: [macOS, macos, CI/CD, app/gui, GitHub Actions, 备份]\n---\n# X")
+        self.assertEqual(page["tags"], {"mac-os": "macOS", "macos": "macos", "ci-cd": "CI/CD",
+                                        "app-gui": "app/gui", "git-hub-actions": "GitHub Actions", "备份": "备份"})
+        with self.assertRaisesRegex(ValueError, "无法生成标签网址"):
+            parse_page("docs/x.md", "---\ntags: ['___']\n---\n# X")
 
     def test_headings_and_examples(self):
         page = parse_page("docs/x.md", "# A\n# B\n## C\n\n~~~cpp\n# 示例\n#include <string>\n~~~\n")

@@ -83,7 +83,7 @@ wiki 不重复维护比较结论或完整实践流程；compare 不复制工具�
 
 ## 站点生成与发布
 
-- `docs/` 是唯一正文目录。[构建入口](site/Makefile)调用 [Python 预处理](site/tools/prepare.py)和 [Hugo](site/hugo.yaml)。[主题与静态库](site/tools/dependencies.sh)按固定版本获取，校验后缓存在本地。
+- `docs/` 收录知识条目，根目录 `post/` 收录主题博客。博客默认网址为 `/post/文件名/`，在分类规则中按 `post/文件名` 匹配主题。[构建入口](site/Makefile)调用 [Python 预处理](site/tools/prepare.py)和 [Hugo](site/hugo.yaml)。[主题与静态库](site/tools/dependencies.sh)按固定版本获取，校验后缓存在本地。
 - [内容解析](site/tools/content.py)读取 YAML 和原始标题。[链接解析](site/tools/links.py)根据全部源文件识别草稿、歧义和历史缺失，公开构建只输出可见页面并复制所需图片。
 - Hugo 会把包含 `index.md` 的目录作为叶子包。为保留原文档目录和网址，生成器按课程和主题分组，在临时目录中生成独立页面及章节 `_index.md`，为每篇文章指定原来的 `url` 和顺序。生产输入放在 `site/.wiki/`，包含草稿的开发输入放在 `site/.wiki-dev/`。
 - 首页和文档直接使用 Hextra 的默认布局及样式。渲染钩子负责链接、图片、公式、提示块和标签入口。搜索使用主题自带 FlexSearch，按公开正文构建索引，包含只有标题的笔记。

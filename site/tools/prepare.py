@@ -6,7 +6,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from content import DOCS, SITE, collect_tags, read_sources, render_body
+from content import DOCS, SITE, read_sources, render_body
 from links import prepare_links
 from navigation import build_navigation, main_menu
 
@@ -69,7 +69,7 @@ def emit_content(output, visible, tags, navigation):
         body = render_body(p)
         if p["id"] == "overview":
             body = topic_directory(topics) + body
-        emit(path, p["title"], body, p["id"], source=p["source"], tags=p["tags"], type="docs", breadcrumbs=False,
+        emit(path, p["title"], body, p["id"], source=p["source"], tags=list(p["tags"]), type="docs", breadcrumbs=False,
              description=p["description"], draft=p["draft"], companion=companion or "", weight=weight, **fields)
 
     def section(folder, title, items):
@@ -89,9 +89,10 @@ def emit_content(output, visible, tags, navigation):
 
     emit("_index.md", "计算机知识库", homepage(topics), layout="hextra-home")
     emit("search.md", "搜索知识库", route="search", sidebar={"exclude": True})
-    emit("tags.md", "全部标签", route="tags", sidebar={"exclude": True})
-    for tag in tags:
-        emit(tag["id"].replace("/", "-") + ".md", tag["label"], route=tag["id"], sidebar={"exclude": True})
+    # Hugo builds the taxonomy and term lists. Only supply their display names.
+    emit("tags/_index.md", "全部标签", sidebar={"exclude": True})
+    for slug, label in tags.items():
+        emit(f"tags/{slug}/_index.md", label)
 
     for i, branch in enumerate(navigation["sidebar"]):
         if "slug" in branch:
@@ -116,7 +117,10 @@ def prepare(development=False, dependencies=True):
     cache = SITE / (".wiki-dev" if development else ".wiki")
     pages, categories = read_sources()
     visible = [p for p in pages if development or not p["draft"]]
-    tags = collect_tags(visible)
+    tags = {}
+    for page in visible:
+        for slug, label in page["tags"].items():
+            tags.setdefault(slug, label)
     navigation = build_navigation(visible, categories)
     if dependencies:
         mermaid = any(re.search(r"^\s*(?:\x60{3,}|~{3,})\s*mermaid\b", p["body"], re.M) for p in visible)
@@ -129,7 +133,7 @@ def prepare(development=False, dependencies=True):
     links, diagnostics = prepare_links(pages, development, DOCS, cache / "static")
     write(cache / "links.json", diagnostics)
     write(cache / "data/links.json", links)
-    write(cache / "data/wiki.json", dict(titles={p["id"]: p["title"] for p in visible}, tags=tags))
+    write(cache / "data/wiki.json", dict(titles={p["id"]: p["title"] for p in visible}))
     write(cache / "config.json", {
         "contentDir": f"{cache.name}/content", "dataDir": f"{cache.name}/data",
         "staticDir": ["static", f"{cache.name}/static"],

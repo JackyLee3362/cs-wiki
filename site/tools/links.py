@@ -35,9 +35,9 @@ def destinations(body):
 def lookup(source, name, files):
     if "\\" in name or "\x00" in name or name.startswith("/"):
         return None
-    explicit = name.startswith("docs/")
-    directory = posixpath.dirname(source.removeprefix("docs/"))
-    path = name.removeprefix("docs/") if explicit else posixpath.join(directory, name)
+    explicit = name.startswith(("docs/", "post/"))
+    root, _, relative = (name if explicit else source).partition("/")
+    path = relative if explicit else posixpath.join(posixpath.dirname(relative), name)
     path = posixpath.normpath(path)
     if path == ".." or path.startswith(("../", "/")):
         return None
@@ -47,22 +47,23 @@ def lookup(source, name, files):
             return files.get(key)
         return files.get(key + ".md") or files.get(posixpath.join(key, "index.md"))
 
-    page = find("docs/" + path)
+    page = find(root + "/" + path)
     if page or explicit or name.startswith("."):
         return page
-    page = find(posixpath.normpath("docs/" + name))
+    page = find(posixpath.normpath(root + "/" + name))
     if page:
         return page
     suffix = "/" + (name if name.endswith(".md") else name + ".md")
-    matches = [page for key, page in files.items() if key.endswith(suffix)]
+    matches = [page for key, page in files.items() if key.startswith(root + "/") and key.endswith(suffix)]
     return matches[0] if len(matches) == 1 else None
 
 
 def copy_image(source, name, docs, static):
-    file = (docs / source.removeprefix("docs/")).parent.joinpath(name).resolve()
-    if not file.is_relative_to(docs) or file.suffix.lower() not in image_types or not file.is_file():
+    root = docs.parent / source.split("/")[0]
+    file = (docs.parent / source).parent.joinpath(name).resolve()
+    if not file.is_relative_to(root) or file.suffix.lower() not in image_types or not file.is_file():
         raise ValueError(f"{source} 无效图片 {name}")
-    path = file.relative_to(docs)
+    path = file.relative_to(docs if root == docs else docs.parent)
     target = static / path
     target.parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(file, target)

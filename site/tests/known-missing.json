@@ -14,10 +14,6 @@
   "docs/app/terminal/find.md": [
     "docs/issue/count-repository-document-types.md"
   ],
-  "docs/framework/index.md": [
-    "docs/framework/config/compare-config-lib.md",
-    "docs/framework/data/compare-csv-parse-lib.md"
-  ],
   "docs/index.md": [
     "docs/compare/index.md",
     "docs/issue/index.md"

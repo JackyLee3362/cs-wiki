@@ -2,7 +2,7 @@
 
 [访问知识库网站](https://wiki.jackylee.top) · [GitHub 项目](https://github.com/jackylee3362/cs-wiki) · [项目架构](ARCHITECTURE.md) · [贡献指南](CONTRIBUTING.md)
 
-在 `docs/` 编写普通 Markdown，由 [Hugo](https://gohugo.io/) 和 [Hextra](https://imfing.github.io/hextra/) 生成静态网站。首页、侧栏、主题切换和搜索使用 Hextra 自带组件，公开站点只需静态文件服务器。
+在 `docs/` 和 `post/` 编写普通 Markdown，由 [Hugo](https://gohugo.io/) 和 [Hextra](https://imfing.github.io/hextra/) 生成静态网站。首页、侧栏、主题切换和搜索使用 Hextra 自带组件，公开站点只需静态文件服务器。
 
 ## 本地开发
 
@@ -26,7 +26,7 @@ make -C site preview
 
 ## 内容维护
 
-只在 `docs/` 写正文，按[贡献指南](CONTRIBUTING.md)填写元数据、链接和引用。构建会自动生成 `site/.wiki/` 或 `site/.wiki-dev/` 中的 Hugo 输入。只发布 `site/dist/`。
+知识条目写在 `docs/`，主题博客写在根目录 `post/`，按[贡献指南](CONTRIBUTING.md)填写元数据、链接和引用。构建会自动生成 `site/.wiki/` 或 `site/.wiki-dev/` 中的 Hugo 输入。只发布 `site/dist/`。
 
 - 首页使用 Hextra 默认布局与卡片。点击「进入知识库」打开总览 `/overview/`，也可从六个主题进入。使用顶部搜索或 Ctrl/Cmd + K 查询中英文内容。
 - `docs/theory/` 汇集基础课程和按主题归档的概念。顶部「基础」提供数据结构、计算机网络、计算机组成原理、操作系统和数据库原理入口。用 `_category_.json` 配置章节中文名和顺序。

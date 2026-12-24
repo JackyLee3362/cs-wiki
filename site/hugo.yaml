@@ -4,7 +4,9 @@ theme: hextra
 defaultContentLanguage: zh-cn
 hasCJKLanguage: true
 disablePathToLower: true
-disableKinds: [taxonomy, term, RSS]
+disableKinds: [RSS]
+taxonomies:
+  tag: tags
 enableRobotsTXT: true
 publishDir: dist
 markup:

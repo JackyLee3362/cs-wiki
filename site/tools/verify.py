@@ -5,7 +5,7 @@ from html.parser import HTMLParser
 from urllib.parse import unquote, urljoin, urlsplit
 from xml.etree import ElementTree
 
-from content import SITE, collect_tags, read_sources
+from content import SITE, read_sources
 
 ORIGIN = "https://wiki.jackylee.top"
 
@@ -47,14 +47,20 @@ def verify():
     pages, _ = read_sources()
     public = [p for p in pages if not p["draft"]]
     docs = {p["source"]: "/" + p["id"] + "/" for p in public}
-    tags = collect_tags(public)
-    expected = {"/", "/404.html", "/search/", "/tags/", *docs.values(), *("/" + t["id"] + "/" for t in tags)}
+    assignments = [(docs[p["source"]], f"/tags/{slug}/") for p in public for slug in p["tags"]]
+    tags = {term for _, term in assignments}
+    expected = {"/", "/404.html", "/search/", "/tags/", *docs.values(), *tags}
     output = {"/" + f.relative_to(dist).as_posix(): f for f in dist.rglob("*") if f.is_file()}
     routes = {key.removesuffix("index.html"): Page(f, key.removesuffix("index.html"))
               for key, f in output.items() if key.endswith(".html")}
     errors = []
     if expected != routes.keys():
         errors.append(f"路由差异 {sorted(expected ^ routes.keys())[:10]}")
+    for article, term in assignments:
+        if article not in routes or term not in routes:
+            continue
+        if (term, "") not in routes[article].refs or (article, "") not in routes[term].refs:
+            errors.append(f"标签缺少双向链接 {article} ↔ {term}")
     for path in output:
         if path.endswith((".md", ".mdx", ".map")) or "/.wiki" in path:
             errors.append("不应发布 " + path)
