@@ -1,10 +1,32 @@
 ---
 title: Linux 定时任务运维手册
-update_date: 2026-10-09
+date: 2026-09-12
+update_date:
+  - 2026-09-12
+  - 2026-10-09
+  - 2026-12-24
+draft: false
+author: JackyLee
+tags: [Linux, systemd, 定时任务]
 description: 使用 systemd timer 创建、检查、排障和停用周期任务。
 ---
 
 适用于使用 systemd 的 Linux：以 timer 调度、service 执行，用 [systemctl](docs/app/linux/systemctl.md) 管状态、[journalctl](docs/app/linux/journalctl.md) 查日志。以下为通用示例，未在实际 Linux 主机执行验证。
+
+## 先查看现有任务
+
+在有 systemd 的主机上列出定时器，确认任务名称、下次触发时间及上次触发结果。单元名称不确定时先查看完整列表。
+
+```sh
+systemctl list-timers --all
+systemctl cat example-job.timer
+systemctl status example-job.timer
+systemctl cat example-job.service
+systemctl status example-job.service
+sudo journalctl -u example-job.service -f
+```
+
+定时器和执行任务的服务分别有状态。查看服务日志时按 Ctrl+C 退出实时跟踪。
 
 ## 创建任务
 
@@ -92,3 +114,10 @@ sudo systemctl disable --now example-job.timer
 # 可选：中断正在运行的任务
 sudo systemctl stop example-job.service
 ```
+
+## 参考资料
+
+- [systemd.timer 官方手册](https://www.freedesktop.org/software/systemd/man/latest/systemd.timer.html)
+- [systemd.time 时间表达式](https://www.freedesktop.org/software/systemd/man/latest/systemd.time.html)
+- [systemctl 官方手册](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html)
+- [journalctl 查询任务日志](docs/app/linux/journalctl.md)

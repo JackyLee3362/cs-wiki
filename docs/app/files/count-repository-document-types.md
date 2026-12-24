@@ -28,7 +28,7 @@ sort | uniq -c | sort -nr
   2 .py
 ```
 
-合计 1074 个文件。去掉命令中的 `-- docs` 可统计整个仓库。`git ls-files` 读取 Git 索引，因此包含已暂存的新文件，不包含尚未加入 Git 的文件；更多用法见 [Git](docs/app/git/git.md) 和 [git-ls-files 官方文档](https://git-scm.com/docs/git-ls-files.html)。
+合计 1074 个文件。去掉命令中的 `-- docs` 可统计整个仓库。`git ls-files` 读取 Git 索引，因此包含已暂存的新文件，不包含尚未加入 Git 的文件；更多用法见 [Git](post/2024/2024-12-20-git-basics.md) 和 [git-ls-files 官方文档](https://git-scm.com/docs/git-ls-files.html)。
 
 如果要统计当前工作目录中的 Markdown 文件，包括未加入 Git 的文件，可用 [find](docs/app/terminal/find.md)：
 

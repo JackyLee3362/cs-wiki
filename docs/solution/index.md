@@ -23,11 +23,11 @@ comment: true
 
 ## 工具实践
 
-- [Cryptomator：加密同步与恢复检查](docs/solution/cryptomator-encrypted-sync.md)
+- [Cryptomator：加密同步与恢复检查](post/2026/2026-10-03-cryptomator-encrypted-sync.md)
 - [Ansible：使用 Playbook 批量下发配置](docs/solution/ansible-batch-config.md)
 - [Squid：配置受限的本地正向代理](docs/solution/squid-restricted-proxy.md)
-- [Harbor：私有镜像推送与验证](docs/solution/harbor-image-publish.md)
-- [Linux 定时任务运维手册](docs/solution/linux-scheduled-task-operations.md)
+- [Harbor：私有镜像推送与验证](post/2026/2026-10-03-harbor-image-publish.md)
+- [Linux 定时任务运维手册](post/2026/2026-09-12-linux-scheduled-task-operations.md)
 - [macOS 端口占用排查](docs/solution/mac-open-port.md)
 - [Java 编码与工程规范](docs/solution/java-code-rules.md)
 - [Java 服务变慢了，如何用 JDK 自带工具排查？](post/2025/2025-09-05-java-service-troubleshooting.md)

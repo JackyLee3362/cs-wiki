@@ -2,9 +2,6 @@
   "docs/app/browser/compare-browser-plugin.md": [
     "docs/app/browser/compare-browser-plugin-vim.md"
   ],
-  "docs/app/git/git.md": [
-    "docs/issue/count-repository-document-types.md"
-  ],
   "docs/app/network/lsof.md": [
     "docs/issue/macos-listening-ports.md"
   ],

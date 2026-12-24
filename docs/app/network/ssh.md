@@ -203,7 +203,7 @@ SSH、sudo、su、登录屏幕，全都靠 PAM 来做身份校验。
 ### 相关文章
 
 - [Tailscale](docs/app/network/tailscale.md)
-- [Git](docs/app/git/git.md)
+- [Git](post/2024/2024-12-20-git-basics.md)
 
 ### 其他参考链接
 

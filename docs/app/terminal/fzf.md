@@ -62,7 +62,7 @@ Get-ChildItem -File -Recurse | ForEach-Object { $_.FullName } | fzf
 
 ### 相关文章
 
-- [Git](docs/app/git/git.md)
+- [Git](post/2024/2024-12-20-git-basics.md)
 - [Homebrew](docs/app/macos/brew.md)
 
 ### 其他参考链接

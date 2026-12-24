@@ -1,6 +1,8 @@
 ---
 title: systemctl
-update_date: 2026-10-09
+update_date:
+  - 2026-10-09
+  - 2026-12-24
 description: 管理 systemd 服务、定时器与启动状态。
 ---
 
@@ -35,4 +37,4 @@ sudo systemctl disable --now example-job.timer
 
 - [systemd 官网](https://systemd.io/) · [源码](https://github.com/systemd/systemd)
 - [官方手册](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html) · [手册源码](https://github.com/systemd/systemd/blob/main/man/systemctl.xml)
-- [journalctl](docs/app/linux/journalctl.md) · [Linux 定时任务运维手册](docs/solution/linux-scheduled-task-operations.md)
+- [journalctl](docs/app/linux/journalctl.md) · [Linux 定时任务运维手册](post/2026/2026-09-12-linux-scheduled-task-operations.md)

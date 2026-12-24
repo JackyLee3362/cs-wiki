@@ -56,7 +56,7 @@ Dotbot 把源文件和目标路径写进配置清单，仓库里的文件可以�
 
 回到开头的例子。两台机器只差一个邮箱，[Git 自带的 include](https://git-scm.com/docs/git-config#_includes) 就能解决。Dotbot 只负责把共享配置链接到正确的位置。
 
-假设 [Git](docs/app/git/git.md) 和 Dotbot 已安装。先在临时目录里模拟一个新用户的家目录。下面的命令放在同一个 Shell 会话中执行。
+假设 [Git](post/2024/2024-12-20-git-basics.md) 和 Dotbot 已安装。先在临时目录里模拟一个新用户的家目录。下面的命令放在同一个 Shell 会话中执行。
 
 ```sh
 demo=$(mktemp -d) || exit 1

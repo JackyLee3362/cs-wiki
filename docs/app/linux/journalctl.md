@@ -1,6 +1,8 @@
 ---
 title: journalctl
-update_date: 2026-10-09
+update_date:
+  - 2026-10-09
+  - 2026-12-24
 description: 按服务、时间和启动批次查询 systemd journal。
 ---
 
@@ -37,4 +39,4 @@ sudo journalctl -u example-job.service -p warning --since '1 hour ago'
 
 - [systemd 官网](https://systemd.io/) · [源码](https://github.com/systemd/systemd)
 - [官方手册](https://www.freedesktop.org/software/systemd/man/latest/journalctl.html) · [手册源码](https://github.com/systemd/systemd/blob/main/man/journalctl.xml)
-- [systemctl](docs/app/linux/systemctl.md) · [Linux 定时任务运维手册](docs/solution/linux-scheduled-task-operations.md)
+- [systemctl](docs/app/linux/systemctl.md) · [Linux 定时任务运维手册](post/2026/2026-09-12-linux-scheduled-task-operations.md)

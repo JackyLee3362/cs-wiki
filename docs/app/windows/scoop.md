@@ -155,7 +155,7 @@ which      Locate a shim/executable (similar to 'which' on Linux)
 
 ### 相关文章
 
-- [Git](docs/app/git/git.md)
+- [Git](post/2024/2024-12-20-git-basics.md)
 - [fzf](docs/app/terminal/fzf.md)
 
 ### 其他参考链接
