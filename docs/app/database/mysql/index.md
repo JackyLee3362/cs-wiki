@@ -7,6 +7,7 @@ update_date:
   - 2025-11-21
   - 2026-10-09
   - 2026-10-12
+  - 2026-11-26
 draft: true
 author: JackyLee
 tags:
@@ -15,6 +16,10 @@ categories:
   - 命令行
 comment: true
 ---
+
+## 原理
+
+索引、事务、锁和日志等机制见 [MySQL 与 InnoDB 原理](docs/theory/database/mysql-innodb.md)；查询排序见 [MySQL filesort](docs/theory/database/mysql-filesort.md)。
 
 ## 安装
 
@@ -110,7 +115,7 @@ nvim "D:\Scoop\apps\mysql\current\my.ini"
 
 ### filesort 是什么
 
-`filesort` 是查询为满足排序要求执行的额外排序步骤，可以在内存中完成，也可能使用临时磁盘文件。执行计划判断与索引示例见 [MySQL filesort](docs/app/database/mysql/filesort.md)。
+见 [MySQL filesort 排序机制](docs/theory/database/mysql-filesort.md)。
 
 ### MYSQL 密码忘记了怎么办
 

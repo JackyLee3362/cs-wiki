@@ -10,7 +10,7 @@ description: 记录工作中遇到的问题、排查过程、解决方法和经�
 
 结合工作场景整理原理、常见追问和易错点，也作为日常排查的复习入口。
 
-- [MySQL](docs/work/mysql.md)：索引、事务隔离、锁、日志、慢查询与主从延迟。
+- [MySQL 与 InnoDB 原理](docs/theory/database/mysql-innodb.md)：索引、事务隔离、锁、日志、慢查询与主从延迟。
 - [Redis](docs/work/redis.md)：数据类型、缓存一致性、持久化、分布式锁与集群。
 - [微服务](docs/work/microservices.md)：服务拆分、幂等、一致性、消息与故障治理。
 

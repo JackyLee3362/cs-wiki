@@ -1,69 +1,69 @@
 # 计算机知识库
 
-[访问知识库网站](https://wiki.jackylee.top) · [GitHub 项目](https://github.com/jackylee3362/cs-wiki)
+[访问知识库网站](https://wiki.jackylee.top) · [GitHub 项目](https://github.com/jackylee3362/cs-wiki) · [项目架构](ARCHITECTURE.md) · [贡献指南](CONTRIBUTING.md)
 
-使用官方 create-docusaurus classic JavaScript 模板初始化，基于 Docusaurus 3.10.2。
+在 `docs/` 编写 Markdown，由 [Astro](https://astro.build/) 和 [Starlight](https://starlight.astro.build/) 生成中文静态网站，使用 [Pagefind](https://pagefind.app/) 提供站内搜索。
 
 ## 本地开发
 
-推荐 Node.js 24（与 CI 一致）。
+使用 Node.js 24，与 CI 保持一致。所有命令都在仓库根目录运行。站点是 npm 工作区 `site/`，依赖统一由根目录的 `package-lock.json` 锁定。
 
 ```sh
 npm ci
 npm start
 ```
 
-默认地址：http://localhost:3000。依赖版本由 package-lock.json 固定，使用 npm ci 安装。
+浏览器打开终端提示的本机地址。开发模式包含草稿，请勿将开发服务暴露到公网。搜索需要生产索引，可在停止开发服务后运行以下命令。
 
 ```sh
 npm test
 npm run build
+npm run verify
 npm run serve
 ```
 
-构建产物在 build/。开发模式显示草稿，生产构建排除 draft: true 的文档。
-
-本地查看生产构建：`npm run serve -- --host 127.0.0.1 --port 3000 --no-open`。浏览器访问 http://127.0.0.1:3000/。
+本地修改正文后页面会自动刷新，新增、改名、改分类或草稿状态时会重启开发服务。生产预览使用 `site/dist/`，请用首页、文档总览、中文路径及搜索结果检查发布效果。修改内容后重新构建再验证。
 
 ## 内容维护
 
-内容写法、链接和验证约定见 [贡献指南（草稿）](CONTRIBUTING.md)。
+只在 `docs/` 写正文，无需 MDX。修改和新增条目按[贡献指南](CONTRIBUTING.md)填写元数据、链接和引用。`site/src/content/docs/`、`site/.wiki/` 由工具自动生成，手动改动会在重新生成时丢失。只发布 `site/dist/`，不要将生成的 Markdown、内部清单和报告同步到网站。
 
-主页位于 src/pages/index.jsx，全宽 banner 实时绘制处理器与电路板，数据脉冲沿线路流动，正弦函数控制芯片浮动与投影视角，标题与“进入知识库”按钮叠在上方；动画默认自动播放；切换到后台时停止绘制。顶部右侧显示 GitHub 仓库图标，窄屏下也保持可见。原文档首页保留在 /overview/。搜索入口位于顶部导航栏最右侧，点击或使用 Ctrl+K 打开浮层，支持中文、英文；生产构建后运行 npm run serve 验证搜索。搜索不索引被排除的草稿。
+- 首页保留处理器与电路板动画，点击「进入知识库」进入 `docs/index.md` 对应的 `/overview/`。使用顶部搜索或 Ctrl/Cmd + K 查询中英文内容。
+- `docs/theory/` 汇集基础课程和按主题归档的概念。顶部「基础」提供数据结构、计算机网络、计算机组成原理、操作系统和数据库原理入口。用 `_category_.json` 配置章节中文名和顺序。
+- `docs/lang/` 按语言组织，`docs/solution/self-hosted/` 按应用整理 compose.yaml、启动、备份恢复、运维和踩坑记录，`docs/work/` 记录工作中遇到的问题。生产导航排除没有公开页面的分组。
+- 站内引用写成 `[数据库原理](docs/theory/database/index.md)`。构建时按源文件解析为网页地址。目标缺失或在生产中指向草稿时保留链接文字。`link-migration-report.json` 记录历史迁移中待核对的目标和候选文件。
+- 历史笔记嵌入已转为跳转链接。代码块、行内代码和模板示例里的双链保持原样。`local://` 图片依赖本机文件，迁移不会自动补齐。`cache/` 不参与站点构建。
 
-- docs/：原 pages/ 的全部内容，保留目录结构，正文双链已迁移为标准 Markdown 链接。
-- cache/：保持原样，不参与站点构建。
-- 临时收集箱：[collection-note.local](../../Note.local/collection-note.local/README.md)，src/ 暂存待处理内容；用户确认后按目标仓库 AGENTS.md 承接，全部分支验证完成后清理源项，不新增永久对话摘要。
-- 内容分流：计算机通用知识 → cs-wiki，计算机随笔 → jackylee3362.github.io；公共知识 → common-wiki，日常随笔 → ob-note。一个事件可拆为知识与随笔，同一正文不复制。不再需要的内容经确认进入 archivebox（archive-note.local）；devops 历史内容逐步迁移。
-- sidebars.js：theory 汇集基础课程和按主题归档的概念，四门基础课程保留独立侧边栏，顶部「基础」下拉菜单提供分类入口；章节通过 _category_.json 配置中文名称和顺序。app、framework、model、skill、lang、工具比较、解决方案和工作按各自目录生成独立侧边栏；工作栏目位于 docs/work/，记录工作中遇到的问题。问题与解答保留总览入口和独立侧边栏。
-- docusaurus.config.js：中文站点、根路径文档、数学公式与 Mermaid 配置。
-- docs/lang/：顶部「语言」下拉菜单的内容目录，python、java、cpp、go、javascript、rust、html、css 各有独立目录、首页和自动生成的侧边栏。
-- docs/solution/self-hosted/：解决方案下的自部署分类，按应用整理 compose.yaml、启动、备份恢复、运维与踩坑记录，Markdown 文档自动生成独立侧边栏。
-- plugins/remark-project-links.mjs：让 Docusaurus 解析以项目根目录为基准的 docs/ 链接。
-- link-migration-report.json：无法唯一定位目标的链接及候选文件，供人工核对。
+### 收集与分流
 
-笔记嵌入转为跳转链接，不内嵌正文。代码块、行内代码和模板示例中的双链保持原样。
+[collection-note.local](../../Note.local/collection-note.local/README.md) 的 `src/` 暂存待处理内容。用户确认后按目标仓库的 `AGENTS.md` 承接。计算机通用知识归入本仓库，返回实际文件位置、网站页面与验证状态。所有分支验证成功后清理对应源项，失败时保留未完成状态。收集箱不新增永久对话摘要。
 
-计算机通用知识按本仓库 `AGENTS.md` 承接，返回实际文件位置、网站页面与验证状态。collection 不保存完成后的对话摘要；所有分支验证成功后清除对应 src 源项，失败时保留未完成状态。
-
-首页「进入知识库」链接到 docs/index.md 对应的 /overview/ 文档总览，展示 docs/ 下各栏目入口；基础知识分类从顶部「基础」菜单或首页「基础原理」进入。
-
-迁移时优先按当前目录、文档根目录解析，再匹配唯一的路径后缀。缺失或歧义引用也转为标准链接，记录在检查报告中。构建时将 docs/ 路径转换为 Docusaurus 可解析的文件引用；缺失目标以及生产环境中的草稿目标只显示链接文字，避免生成无效站点导航。
-
-原有 local:// 图片依赖作者电脑上的文件，迁移不会自动补齐。Markdown 链接和图片问题以构建警告报告，站点路由断链仍视为构建错误。
+计算机随笔归入 `jackylee3362.github.io`，公共知识归入 `common-wiki`，日常随笔归入 `ob-note`。一个事件可以拆成知识和随笔，同一正文不复制。不再需要的内容经确认进入 archivebox（`archive-note.local`）。devops 历史内容逐步迁移。
 
 ## 部署
 
-.github/workflows/docusaurus.yml 在 PR 中测试并构建。推送到 main 或从 main 手动运行时，将 build/ 部署至现有阿里云 VPS 的 /opt/caddy/site/wiki/。沿用仓库 Secrets：
+首次切换前核对[线上与新站的网址差异](projects/astro-starlight/URL-DIFF.md)。发布任务会删除新制品中不存在的旧文件。
 
-- ALIYUN_VPS_HOST
-- ALIYUN_VPS_USER
-- ALIYUN_VPS_SSH_KEY
+[GitHub Actions](.github/workflows/wiki.yml) 在面向 main 的 PR 中测试、构建、验证并保存制品，不访问 VPS。推送到 main 或在 main 手动触发工作流时，发布任务下载本次验证通过的 `wiki-build` 制品并核对 SHA-256。制品保留 7 天。
 
-网站域名为 [wiki.jackylee.top](https://wiki.jackylee.top)。本地迁移不会触发部署。
+沿用仓库 Secrets `ALIYUN_VPS_HOST`、`ALIYUN_VPS_USER` 和 `ALIYUN_VPS_SSH_KEY`。建议将独立核实的服务器公钥记录存为 `ALIYUN_VPS_KNOWN_HOSTS`，格式与 OpenSSH 的 known_hosts 一致。未配置时，临时运行器会接受首次连接提供的主机密钥。
 
-## 参考资料
+VPS 需要 Bash、tar、sha256sum 和 rsync。部署用户应能写入自己的主目录和 `/opt/caddy/site/wiki/`。发布前检查现站首页、制品校验值、新首页、总览和搜索索引。保留现有 Caddy 目录及挂载，先完整备份到站点根目录外的 `~/.local/state/cs-wiki/previous/`，再同步新文件并清除失效页面。同步期间可能短暂混用两个版本，rsync 报错时工作流尝试恢复上一版。每次发布只保留最近一次备份。
 
-- [cs-wiki 网站](http://wiki.jackylee.fun) #todo
-- [Docusaurus 安装](https://docusaurus.io/docs/installation)
-- [Docusaurus 部署](https://docusaurus.io/docs/deployment)
+### 回滚
+
+先暂停自动发布并确认没有运行中的同步任务。在 VPS 上以部署用户检查上一次备份，先预演并核对变动清单。
+
+```sh
+backup="$HOME/.local/state/cs-wiki/previous/"
+live=/opt/caddy/site/wiki/
+test -s "${backup}index.html" && rsync -acni --delete-after "$backup" "$live"
+```
+
+确认清单后，在同一终端恢复整个站点，避免只恢复 HTML 而留下不匹配的脚本或搜索索引。
+
+```sh
+test -s "${backup}index.html" && rsync -ac --delay-updates --delete-after "$backup" "$live"
+```
+
+恢复后验证首页、总览、中文文档和搜索。修正或撤销有问题的版本，再恢复自动发布。保存源码或本地构建均不会直接更新线上网站。

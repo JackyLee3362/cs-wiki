@@ -1,7 +1,7 @@
 ---
 title: 理论与原理
 date: 2026-09-05
-update_date: 2026-10-03
+update_date: 2026-11-26
 draft: false
 author: JackyLee
 tags:
@@ -16,6 +16,7 @@ comment: true
 
 ## 其他理论主题
 
+- [数据库原理](docs/theory/database/index.md)：数据库底层机制与 MySQL、InnoDB 实现。
 - [人工智能](docs/theory/artificial-intelligence/artificial-intelligence.md)
 - [数据仓库](docs/theory/data-engineering/data-warehouse.md)
 - [分布式事务](docs/theory/distributed-systems/distributed-transaction.md)

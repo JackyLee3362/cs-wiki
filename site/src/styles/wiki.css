@@ -1,0 +1,45 @@
+:root {
+  --sl-color-accent-low: #13353d;
+  --sl-color-accent: #0d9c90;
+  --sl-color-accent-high: #7ce6d2;
+  --sl-color-black: #101c26;
+  --sl-color-gray-6: #152430;
+  --sl-color-gray-5: #2b3b48;
+  --sl-color-gray-2: #c0d0d9;
+  --sl-color-gray-1: #e9f1f7;
+  --sl-color-bg-nav: var(--sl-color-black);
+  --sl-color-hairline-shade: var(--sl-color-gray-5);
+  --sl-content-width: 50rem;
+  --sl-line-height: 1.85;
+  --sl-text-h1: clamp(1.8rem, 3vw, 2.4rem);
+  --sl-text-h2: clamp(1.4rem, 2vw, 1.8rem);
+  --sl-text-h3: 1.25rem;
+  --sl-font: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #daf5ef;
+  --sl-color-accent: #06736e;
+  --sl-color-accent-high: #084e4e;
+  --sl-color-black: #fff;
+  --sl-color-gray-6: #f4f8fa;
+  --sl-color-gray-5: #deeaee;
+  --sl-color-gray-2: #344754;
+  --sl-color-gray-1: #1e323e;
+  --sl-color-bg-nav: #fff;
+  --sl-color-bg-sidebar: #f8fafb;
+  --sl-color-hairline-shade: #e0e8eb;
+}
+.sl-markdown-content a:not(.not-content *) { text-underline-offset: .22em; }
+.sl-markdown-content :is(h2, h3, h4) { line-height: 1.45; }
+.sl-markdown-content table { font-size: .94rem; }
+.sl-markdown-content .katex-display { overflow-x: auto; padding: .3rem 0; }
+.sl-markdown-content .katex { font-size: 1.1em; }
+
+/* Keep the light Mermaid palette readable in both site color schemes. */
+.sl-markdown-content img.wiki-diagram {
+  background: #fff;
+  border-radius: .5rem;
+  padding: 1rem;
+  max-width: 100%;
+  margin-inline: auto;
+}

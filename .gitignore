@@ -24,7 +24,7 @@ TODO.md
 # pdf 文件
 *.pdf
 
-# Docusaurus
+# 本地依赖与构建缓存
 node_modules/
 build/
 .docusaurus/
@@ -33,3 +33,9 @@ npm-debug.log*
 
 # AI
 .agents
+
+# Astro / Starlight
+site/.astro/
+site/.wiki/
+site/dist/
+site/src/content/docs/

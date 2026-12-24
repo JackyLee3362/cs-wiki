@@ -1,0 +1,98 @@
+name: Build and deploy wiki
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push must never interrupt a live sync or its rollback.
+concurrency:
+  group: wiki-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      checksum: ${{ steps.package.outputs.checksum }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm run verify
+      - id: package
+        run: |
+          tar -C site/dist -czf wiki.tar.gz .
+          echo "checksum=$(sha256sum wiki.tar.gz | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wiki-build
+          path: wiki.tar.gz
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: wiki-build
+      - name: Back up and publish verified static site
+        env:
+          CHECKSUM: ${{ needs.build.outputs.checksum }}
+          REMOTE: ${{ secrets.ALIYUN_VPS_USER }}@${{ secrets.ALIYUN_VPS_HOST }}
+          PRIVATE_KEY: ${{ secrets.ALIYUN_VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.ALIYUN_VPS_KNOWN_HOSTS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$CHECKSUM" =~ ^[a-f0-9]{64}$ ]]
+          echo "$CHECKSUM  wiki.tar.gz" | sha256sum -c -
+          key=$(mktemp)
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$PRIVATE_KEY" > "$key"
+          unset PRIVATE_KEY
+          mkdir -p "$HOME/.ssh"
+          trust=accept-new
+          if [[ -n "$KNOWN_HOSTS" ]]; then
+            printf '%s\n' "$KNOWN_HOSTS" > "$HOME/.ssh/known_hosts"
+            trust=yes
+          fi
+          ssh_cmd=(ssh -i "$key" -o BatchMode=yes -o StrictHostKeyChecking="$trust" "$REMOTE")
+          "${ssh_cmd[@]}" "umask 077; cat > .wiki-$GITHUB_RUN_ID.tar.gz" < wiki.tar.gz
+          "${ssh_cmd[@]}" "bash -se -- $GITHUB_RUN_ID $CHECKSUM" <<'REMOTE_SCRIPT'
+          set -euo pipefail
+          archive="$HOME/.wiki-$1.tar.gz"
+          live=/opt/caddy/site/wiki
+          state="$HOME/.local/state/cs-wiki"
+          mkdir -p -m 700 "$state"
+          stage=$(mktemp -d "$state/stage.XXXXXXXX")
+          trap 'rm -rf "$stage"; rm -f "$archive"' EXIT
+          echo "$2  $archive" | sha256sum -c -
+          tar -xzf "$archive" -C "$stage"
+          for file in index.html overview/index.html pagefind/pagefind-entry.json; do
+            test -s "$stage/$file"
+          done
+          test -s "$live/index.html"
+          backup=$(mktemp -d "$state/backup.XXXXXXXX")
+          rsync -a "$live/" "$backup/"
+          test -s "$backup/index.html"
+          rm -rf "$state/previous"
+          mv "$backup" "$state/previous"
+          if ! rsync -ac --delay-updates --delete-after "$stage/" "$live/"; then
+            rsync -ac --delete-after "$state/previous/" "$live/"
+            exit 1
+          fi
+          REMOTE_SCRIPT

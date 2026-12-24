@@ -1,0 +1,149 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import Search from '@astrojs/starlight/components/Search.astro';
+import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
+import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
+import { pages } from '../../.wiki/manifest.json';
+
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+const available = new Set(pages.map(page => page.id));
+const sections = [
+  { label: '基础', links: [
+    ['theory', '理论与原理总览'],
+    ['theory/data-structures', '数据结构'],
+    ['theory/computer-network/chapters', '计算机网络'],
+    ['theory/computer-organization/chapters', '计算机组成原理'],
+    ['theory/operating-system', '操作系统'],
+    ['theory/database', '数据库原理'],
+  ] },
+  { label: '语言', links: [
+    ['lang', '语言总览'],
+    ['lang/python', 'Python'],
+    ['lang/java', 'Java'],
+    ['lang/cpp', 'C++'],
+    ['lang/go', 'Go'],
+    ['lang/javascript', 'JavaScript'],
+    ['lang/rust', 'Rust'],
+    ['lang/html', 'HTML'],
+    ['lang/css', 'CSS'],
+  ] },
+];
+const shortcuts = [
+  ['app', '应用与工具'],
+  ['compare', '工具比较'],
+  ['solution', '解决方案'],
+  ['work', '工作'],
+  ['tags', '标签'],
+].filter(([id]) => id === 'tags' || available.has(id));
+
+const current = (id: string) => Astro.url.pathname === '/' + id + '/' ? 'page' : undefined;
+---
+<div class="wiki-header">
+  <a class="brand" href={siteTitleHref}>
+    <img src="/favicon.svg" width="31" height="31" alt="" />{siteTitle}
+  </a>
+  <nav aria-label="知识库导航" class="print:hidden" id="wiki-nav">
+    <a href="/overview/" aria-current={current('overview')}>总览</a>
+    {sections.map(({ label, links }) => {
+      const items = links.filter(([id]) => available.has(id));
+      return items.length > 0 && (
+        <details name="categories">
+          <summary>{label}<Icon name="down-caret" size="1.25em" /></summary>
+          <div class="dropdown">
+            {items.map(([id, title]) => <a href={`/${id}/`} aria-current={current(id)}>{title}</a>)}
+          </div>
+        </details>
+      );
+    })}
+    {shortcuts.map(([id, label]) => <a href={`/${id}/`} aria-current={current(id)}>{label}</a>)}
+  </nav>
+  <div class="tools print:hidden">
+    <Search />
+    <SocialIcons />
+    <ThemeSelect />
+    <button id="wiki-toggle" aria-label="栏目导航" aria-controls="wiki-nav" aria-expanded="false">
+      <Icon name="bars" size="1.35rem" />
+    </button>
+  </div>
+</div>
+
+<script>
+  const menu = document.querySelector<HTMLElement>('#wiki-nav')!;
+  const toggle = document.querySelector<HTMLButtonElement>('#wiki-toggle')!;
+  function close() {
+    menu.querySelectorAll('details[open]').forEach(group => group.removeAttribute('open'));
+    menu.classList.remove('expanded');
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+  toggle.addEventListener('click', () => {
+    toggle.setAttribute('aria-expanded', String(menu.classList.toggle('expanded')));
+    if (menu.classList.contains('expanded')) menu.querySelector('a')?.focus();
+  });
+  menu.addEventListener('focusout', event => {
+    if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget) && event.relatedTarget !== toggle) close();
+  });
+  document.addEventListener('click', event => {
+    if (event.target instanceof Node && !menu.contains(event.target) && !toggle.contains(event.target)) close();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    if (menu.classList.contains('expanded')) toggle.focus();
+    else menu.querySelector<HTMLElement>('details[open] > summary')?.focus();
+    close();
+  });
+  matchMedia('(min-width: 68rem)').addEventListener('change', close);
+</script>
+
+<style>
+  .wiki-header, .brand, .tools, nav, summary, button { display: flex; align-items: center; }
+  .wiki-header { height: 100%; gap: clamp(1rem, 2vw, 2rem); }
+  .brand, nav { white-space: nowrap; }
+  a { color: inherit; text-decoration: none; }
+  .brand { gap: .65rem; color: var(--sl-color-white); font-size: 1.16rem; font-weight: 700; }
+  nav { gap: clamp(.8rem, 1.5vw, 1.85rem); color: var(--sl-color-gray-2); font-size: .925rem; }
+  nav a:hover, summary:hover, [aria-current], details[open] > summary { color: var(--sl-color-text-accent); }
+  details { position: relative; }
+  summary { cursor: pointer; list-style: none; gap: .15rem; }
+  summary::-webkit-details-marker { display: none; }
+  .dropdown, .expanded {
+    background: var(--sl-color-bg);
+    border: 1px solid var(--sl-color-hairline-light);
+    border-radius: .85rem;
+    box-shadow: var(--sl-shadow-sm);
+    padding: .5rem;
+  }
+  .dropdown { position: absolute; top: calc(100% + .75rem); left: -.75rem; min-width: 10rem; }
+  .dropdown a, .expanded > a, .expanded summary { display: block; padding: .5rem .8rem; border-radius: .45rem; }
+  .dropdown a:hover, .expanded > a:hover { background: var(--sl-color-gray-6); }
+  .tools { flex: 1; justify-content: flex-end; gap: 1.2rem; margin-inline-start: auto; }
+  .tools :global(button[data-open-modal]) { max-width: 16rem; }
+  .tools :global(a[rel="me"]) { color: var(--sl-color-gray-1); font-size: 1.22rem; }
+  button { display: none; background: none; border: 0; color: inherit; padding: .3rem; cursor: pointer; }
+  @media (width < 68rem) {
+    nav { display: none; }
+    button { display: flex; }
+    nav.expanded {
+      display: block;
+      position: fixed;
+      top: var(--sl-nav-height);
+      right: .6rem;
+      min-width: 15rem;
+      max-height: calc(100dvh - var(--sl-nav-height) - 1rem);
+      overflow: auto;
+    }
+    .dropdown { position: static; padding: 0 0 0 .8rem; box-shadow: none; border: 0; }
+    .expanded summary { display: flex; justify-content: space-between; }
+  }
+  @media (width < 50rem) {
+    .wiki-header { gap: .55rem; }
+    .brand { gap: .45rem; font-size: 1rem; }
+    .brand img { width: 1.55rem; height: auto; }
+    .tools { gap: .9rem; }
+    .tools :global(button[data-open-modal]) { padding: .35rem; }
+    :global([data-has-sidebar]) #wiki-toggle,
+    :global([data-has-sidebar]) .tools :global(starlight-theme-select) { display: none; }
+    .tools :global(starlight-theme-select select) { width: 2rem; padding: .5rem; color: transparent; }
+    .tools :global(starlight-theme-select .caret) { display: none; }
+    .tools :global(starlight-theme-select option) { color: var(--sl-color-gray-1); }
+  }
+</style>

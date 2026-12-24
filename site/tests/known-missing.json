@@ -1,0 +1,192 @@
+{
+  "docs/app/browser/compare-browser-plugin.md": [
+    "docs/app/browser/compare-browser-plugin-vim.md"
+  ],
+  "docs/app/git/git.md": [
+    "docs/issue/count-repository-document-types.md"
+  ],
+  "docs/app/network/lsof.md": [
+    "docs/issue/macos-listening-ports.md"
+  ],
+  "docs/app/network/netstat.md": [
+    "docs/issue/macos-listening-ports.md"
+  ],
+  "docs/app/terminal/find.md": [
+    "docs/issue/count-repository-document-types.md"
+  ],
+  "docs/framework/index.md": [
+    "docs/framework/config/compare-config-lib.md",
+    "docs/framework/data/compare-csv-parse-lib.md"
+  ],
+  "docs/index.md": [
+    "docs/compare/index.md",
+    "docs/issue/index.md"
+  ],
+  "docs/lang/index.md": [
+    "docs/lang/rust/index.md",
+    "docs/lang/html/index.md"
+  ],
+  "docs/lang/java/index.md": [
+    "docs/annotation.md",
+    "docs/function.md",
+    "docs/java-basic.md",
+    "docs/java-faq.md",
+    "docs/jms.md",
+    "docs/reflection.md",
+    "docs/stream.md",
+    "docs/java-juc.md",
+    "docs/java-jvm.md",
+    "docs/autoconfig.md",
+    "docs/config-priority.md",
+    "docs/spring-config.md",
+    "docs/spring-es.md",
+    "docs/maven-enforcer.md",
+    "docs/maven-faq.md",
+    "docs/maven-private-repo.md",
+    "docs/maven-surefire.md",
+    "docs/db.md",
+    "docs/mybatis-generator.md",
+    "docs/spring-redis.md",
+    "docs/java-logging.md",
+    "docs/log4j.md",
+    "docs/logback.md",
+    "docs/java-test-junit.md",
+    "docs/junit4-runwith.md",
+    "docs/mock-spy-stub.md",
+    "docs/spring-junit.md",
+    "docs/jackson.md",
+    "docs/json-unit.md",
+    "docs/awesome-util.md",
+    "docs/spring-mvc-anno-note.md",
+    "docs/spring-web-controller.md",
+    "docs/ssm.md",
+    "docs/spring-mq.md"
+  ],
+  "docs/solution/index.md": [
+    "docs/compare/index.md",
+    "docs/solution/mac-open-port.md",
+    "docs/solution/java-code-rules.md",
+    "docs/solution/macos-memory-manage-sop.md"
+  ],
+  "docs/theory/computer-network/3-data-link-layer/3.5-medium-access-control.md": [
+    "docs/aloha.md"
+  ],
+  "docs/theory/computer-network/3-data-link-layer/3.7-wide-area-network.md": [
+    "docs/theory/computer-network/ppp.md"
+  ],
+  "docs/theory/computer-network/4-network-layer/4.3-ipv4.md": [
+    "docs/theory/computer-network/nat.md",
+    "docs/theory/computer-network/icmp.md"
+  ],
+  "docs/theory/computer-network/5-transport-layer/5.3-tcp-protocol.md": [
+    "docs/theory/computer-network/tcp.md"
+  ],
+  "docs/theory/computer-network/6-application-layer/6.2-domain-name-system.md": [
+    "docs/dns.md"
+  ],
+  "docs/theory/computer-network/6-application-layer/6.3-file-transfer-protocol.md": [
+    "docs/ftp.md"
+  ],
+  "docs/theory/computer-network/6-application-layer/6.4-email.md": [
+    "docs/theory/computer-network/smtp.md",
+    "docs/theory/computer-network/pop3.md",
+    "docs/mime.md"
+  ],
+  "docs/theory/computer-network/mss.md": [
+    "docs/theory/computer-network/tcp.md"
+  ],
+  "docs/theory/computer-network/rto.md": [
+    "docs/theory/computer-network/tcp.md"
+  ],
+  "docs/theory/computer-network/syn.md": [
+    "docs/theory/computer-network/tcp.md"
+  ],
+  "docs/theory/computer-organization/2-data-representation-and-operation/2.3-floating-point-number.md": [
+    "docs/floating-point.md"
+  ],
+  "docs/theory/computer-organization/2-data-representation-and-operation/2.4-arithmetic-logic-unit.md": [
+    "docs/alu.md"
+  ],
+  "docs/theory/computer-organization/3-memory-system/3.6-cache-memory.md": [
+    "docs/cache.md"
+  ],
+  "docs/theory/computer-organization/3-memory-system/3.7-virtual-memory.md": [
+    "docs/virtual-memory.md"
+  ],
+  "docs/theory/computer-organization/5-central-processing-unit/5.1-cpu-function-and-structure.md": [
+    "docs/cpu.md"
+  ],
+  "docs/theory/computer-organization/5-central-processing-unit/5.2-instruction-execution-process.md": [
+    "docs/cpu.md"
+  ],
+  "docs/theory/computer-organization/5-central-processing-unit/5.3-data-path-function-and-structure.md": [
+    "docs/cpu.md"
+  ],
+  "docs/theory/computer-organization/cache-concept.md": [
+    "docs/cache-memory.md"
+  ],
+  "docs/theory/computer-organization/cpu-concept.md": [
+    "docs/central-processing-unit.md"
+  ],
+  "docs/theory/data-structures/5-tree-and-binary-tree/5.2-binary-tree-concepts.md": [
+    "docs/binary-tree.md"
+  ],
+  "docs/theory/data-structures/5-tree-and-binary-tree/5.5-tree-and-binary-tree-applications.md": [
+    "docs/binary-tree.md"
+  ],
+  "docs/theory/data-structures/7-search/7.3-b-tree-and-b-plus-tree.md": [
+    "docs/b-plus-tree.md"
+  ],
+  "docs/theory/data-structures/8-sorting/8.3-exchange-sort.md": [
+    "docs/bubble-sort.md",
+    "docs/quick-sort.md",
+    "docs/bubble-sort.md",
+    "docs/quick-sort.md"
+  ],
+  "docs/theory/data-structures/8-sorting/8.4-selection-sort.md": [
+    "docs/heap-sort.md"
+  ],
+  "docs/theory/data-structures/8-sorting/8.5-merge-sort-and-radix-sort.md": [
+    "docs/merge-sort.md",
+    "docs/radix-sort.md",
+    "docs/merge-sort.md",
+    "docs/radix-sort.md"
+  ],
+  "docs/theory/data-structures/8-sorting/8.7-external-sort.md": [
+    "docs/merge-sort.md"
+  ],
+  "docs/theory/index.md": [
+    "docs/theory/theory-of-computation/theory-of-computation.md"
+  ],
+  "docs/theory/operating-system/2-process-management/2.1-process-and-thread.md": [
+    "docs/process.md",
+    "docs/thread.md"
+  ],
+  "docs/theory/operating-system/2-process-management/2.2-cpu-scheduling.md": [
+    "docs/scheduling.md"
+  ],
+  "docs/theory/operating-system/2-process-management/2.4-deadlock.md": [
+    "docs/deadlock.md"
+  ],
+  "docs/theory/operating-system/3-memory-management/3.1-memory-management-concepts.md": [
+    "docs/memory-management.md"
+  ],
+  "docs/theory/operating-system/3-memory-management/3.2-virtual-memory-management.md": [
+    "docs/virtual-memory.md"
+  ],
+  "docs/theory/operating-system/4-file-management/4.1-file-system-basics.md": [
+    "docs/file-system.md"
+  ],
+  "docs/theory/operating-system/4-file-management/4.2-file-system-implementation.md": [
+    "docs/file-system.md"
+  ],
+  "docs/theory/operating-system/4-file-management/4.3-disk-organization-and-management.md": [
+    "docs/file-system.md"
+  ],
+  "docs/theory/operating-system/process-concept.md": [
+    "docs/process-management.md"
+  ],
+  "docs/theory/operating-system/thread-concept.md": [
+    "docs/process-management.md"
+  ]
+}

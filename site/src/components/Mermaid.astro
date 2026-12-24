@@ -1,0 +1,38 @@
+---
+import MarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro';
+---
+
+<MarkdownContent><slot /></MarkdownContent>
+
+<script>
+  async function drawDiagrams(blocks: NodeListOf<HTMLPreElement>) {
+    const { default: mermaid } = await import('mermaid');
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: 'strict',
+      suppressErrorRendering: true,
+      htmlLabels: false,
+    });
+    for (const [index, source] of blocks.entries()) {
+      try {
+        const { svg } = await mermaid.render('wiki-diagram-' + index, source.textContent ?? '');
+        // Isolate generated SVG from the page DOM. Keep readable source if loading fails.
+        const image = new Image();
+        image.className = 'wiki-diagram';
+        image.alt = 'Mermaid 图表 ' + (index + 1);
+        image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        await image.decode();
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        summary.textContent = '图表源码';
+        source.replaceWith(image, details);
+        details.append(summary, source);
+      } catch (error) {
+        console.warn('无法渲染 Mermaid 图表，已保留源码。', error);
+      }
+    }
+  }
+
+  const blocks = document.querySelectorAll<HTMLPreElement>('pre.wiki-mermaid');
+  if (blocks.length) drawDiagrams(blocks).catch(error => console.warn('无法加载 Mermaid。', error));
+</script>

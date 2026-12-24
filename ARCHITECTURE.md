@@ -25,6 +25,7 @@ docs/                                   # 知识正文根目录
 |   +---computer-network            # 计算机网络
 |   +---computer-organization       # 计算机组成原理
 |   +---data-engineering            # 数据仓库与数据处理
+|   +---database                    # 数据库底层机制与 MySQL、InnoDB 原理
 |   +---data-structures             # 数据结构与算法
 |   +---distributed-systems         # 分布式系统
 |   +---information-theory          # 信息论
@@ -49,6 +50,8 @@ docs/                                   # 知识正文根目录
 
 `app/` 也按用途分组，根目录只保留总览。数据库产品（MySQL、PostgreSQL、MariaDB 等）及服务端对比归 `database/`，Navicat、DBeaver 与数据库辅助工具归 `database-cli/`。原 `selfhost/` 等横切分类中的比较文章按实际功能归档到对应主题；每个主题中的产品条目与选型对比放在一起。
 
+数据库底层机制及 MySQL、InnoDB 的实现原理归 `theory/database/`；`app/database/` 保留产品介绍、安装、命令及运维操作，并从产品条目链接至对应原理。B+ 树等通用数据结构仍归 `theory/data-structures/`，SQL 语法归 `lang/sql/`。
+
 ## 正文引用方向
 
 ```text
@@ -63,7 +66,7 @@ wiki 不重复维护比较结论或完整实践流程；compare 不复制工具�
 
 ## work 与 issue 的分类方案
 
-- `work/mysql.md`、`work/redis.md`：归对应 `app` 的专题问答；与已有正文核对，避免重复。
+- MySQL 索引、事务、锁和日志等原理已归 `theory/database/mysql-innodb.md`；`work/redis.md` 待与已有正文核对后整理。
 - `work/microservices.md`：原理归 `theory/distributed-systems`，设计步骤归实践类；整篇迁移前先拆分内容。
 - `work/moc-color-颜色.md`：提取日志配色配置，归对应工具或开发主题。
 - `work/程序员.md`、`work/独立开发.md` 和两篇阅读材料：混有技术、职业与个人内容，逐项分流，不整体塞进某一知识目录。
@@ -77,3 +80,12 @@ wiki 不重复维护比较结论或完整实践流程；compare 不复制工具�
 建议 `wiki / decisions / guides`，对应知识、选型和实践。`decisions` 比 compare 更强调选择结论，`guides` 能覆盖部署、任务步骤和排查；现有 compare、solution 暂不改名。
 
 `doc`、`article` 和 `post` 是文体名称，无法区分三类职责。若更喜欢“专题分析＋实战手册”，可选 `wiki / analysis / handbook`；正式改名时同步迁移所有引用。
+
+## 站点生成与发布
+
+- `docs/` 是唯一正文目录。根目录通过 npm 工作区运行 [site](site/package.json)，Node.js 24 和一份根锁文件供本地与 CI 共用。
+- [生成器](site/tools/prepare.mjs)按[内容规则](site/tools/content.mjs)读取 YAML、分类配置和实际目录。开发模式展示草稿，生产先过滤再生成。只有被引用的本地图片随对应文档进入生成目录。正文只改动时开发服务更新单页，路径、可见性和导航变化会触发重建。
+- [站点配置](site/astro.config.mjs)启用 Starlight、中文搜索、数学公式和按需图表。[链接插件](site/tools/markdown.mjs)将项目路径转换成最终网址。[导航](site/src/navigation.ts)按栏目和课程收起无关分组。当前存在的 `software/`、`system/` 等目录按实收录。上面的分类规划不作为公开页面清单。
+- `/` 展示独立首页，`/overview/` 对应总览。计算机网络和计算机组成原理的旧地址保留专题正文，课程目录使用 `/chapters/` 子路径。操作系统旧地址保留课程目录，同名正文使用 `/theory/operating-system/operating-system/`。变更路径时核对当前线上对应的内容和锚点。
+- [产物验证](site/tools/verify.mjs)核对公开文档、导航可达性、页面资源、片段、站点地图和 Pagefind 索引数。历史缺失项按来源和目标逐条对照 [已知清单](site/tests/known-missing.json)，新增缺失会阻止发布。排查使用本地的 `site/.wiki/links.json`。修复后同步移除对应记录。
+- [发布工作流](.github/workflows/wiki.yml)只打包 `site/dist/`。本地预览、发布和恢复步骤见 [README](README.md)。
