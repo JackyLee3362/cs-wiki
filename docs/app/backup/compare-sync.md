@@ -4,6 +4,7 @@ date: 2025-11-01
 update_date:
   - 2026-08-15
   - 2026-10-09
+  - 2026-12-24
 draft: true
 author: JackyLee
 tags:
@@ -19,7 +20,7 @@ tocopen: false
 
 ## 网盘类
 
-- [nextcloud](docs/app/files/nextcloud.md)
+- [Nextcloud](post/2025/2025-04-27-personal-cloud-storage.md#nextcloud-适合按人分配权限)
 - FileRun
 
 ## 同步类

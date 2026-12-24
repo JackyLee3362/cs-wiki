@@ -271,7 +271,7 @@ Immich 的[外部图库](https://docs.immich.app/features/libraries/)、PhotoPri
 
 具体可以参考 [Immich 备份与恢复](https://docs.immich.app/administration/backup-and-restore/)。
 
-关于服务器备份工具的选择，可以参考[服务器备份工具对比与选择](post/server-backup-tools.md)。
+关于服务器备份工具的选择，可以参考[服务器备份工具对比与选择](post/2026/2026-09-01-server-backup-tools.md)。
 
 ## 如何选择
 

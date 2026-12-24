@@ -2,7 +2,9 @@
 title: 记账与预算管理工具对比
 description:
 date: 2026-08-31
-update_date: 2026-10-09
+update_date:
+  - 2026-10-09
+  - 2026-12-24
 draft: true
 author: JackyLee
 tags:
@@ -14,7 +16,7 @@ comment: true
 - xiaoyaoprivatebill
 - Firefly‑III
 - actual budget
-- [beancount](docs/app/finance/beancount.md)
+- [如何把支付宝和微信账单导入 Beancount？](post/2025/2025-04-20-beancount-alipay-wechat.md)
 
 ## 解析
 

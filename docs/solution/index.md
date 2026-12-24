@@ -3,7 +3,9 @@ title: 解决方案
 sidebar_position: 0
 description:
 date: 2026-09-06
-update_date: 2026-10-03
+update_date:
+  - 2026-10-03
+  - 2026-12-24
 draft: false
 author: JackyLee
 tags:
@@ -28,7 +30,7 @@ comment: true
 - [Linux 定时任务运维手册](docs/solution/linux-scheduled-task-operations.md)
 - [macOS 端口占用排查](docs/solution/mac-open-port.md)
 - [Java 编码与工程规范](docs/solution/java-code-rules.md)
-- [Java 进程与 JVM 排查流程](docs/solution/java-process-debug-sop.md)
+- [Java 服务变慢了，如何用 JDK 自带工具排查？](post/2025/2025-09-05-java-service-troubleshooting.md)
 - [macOS 内存管理与排查流程](docs/solution/macos-memory-manage-sop.md)
 - [开源项目目录与文档规范](docs/solution/open-project-structure-best-practice.md)
 - [工具资料采集与 AI 报告流水线](docs/solution/tool-research-pipeline.md)

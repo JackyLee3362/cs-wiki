@@ -18,7 +18,7 @@ comment: true
   - [数据库原理](docs/theory/database/index.md)
 - [语言](lang/index)
 - [应用与工具](docs/app/index.md)
-- [个人博客框架选择](post/personal-blog-frameworks.md)
+- [个人博客框架选择](post/2026/2026-08-19-personal-blog-frameworks.md)
 - [工具比较](docs/compare/index.md)
 - [解决方案](docs/solution/index.md)
   - [自部署](docs/solution/self-hosted/index.md)

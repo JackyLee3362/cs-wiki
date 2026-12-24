@@ -59,7 +59,7 @@ mise exec -- node --version
 mise exec -- python --version
 ```
 
-两次 `node --version` 应分别以 `v22.` 和 `v24.` 开头，最后一条应显示 `Python 3.13.` 开头的版本号。
+在 macOS 上用 mise 2026.12.16 实测，老项目输出 `v22.24.0`，新项目输出 `v24.24.0` 和 `Python 3.13.18`。安装时间不同，具体补丁版本可能不同。
 
 打开两个目录里的 `mise.toml`，就能看出 [`mise use --pin`](https://mise.jdx.dev/cli/use.html) 的作用。命令里写的是版本范围，文件里记录的是本次解析出的完整版本号。显式指定 `--path` 可以避免误改上层目录的配置。
 
@@ -109,7 +109,7 @@ mise exec -- python -m venv .venv
 
    如果 mise 显示 Node.js 24，实际路径却指向 nvm 的 22 版本，检查 `~/.zshrc` 中的自动切换脚本和 `PATH` 顺序。让一个管理器负责当前项目的 Node.js，重开终端再验证。其他项目还在用的版本可以先留着。
 
-## 附记：两个 nvm 的命令别混用
+## 两个 nvm 的命令别混用
 
 macOS、Linux 和 WSL 常用 [nvm-sh](https://github.com/nvm-sh/nvm)，原生 Windows 上常见的是 [nvm-windows](https://github.com/coreybutler/nvm-windows)。两者都提供 `nvm` 命令，参数有差异。
 
@@ -119,4 +119,4 @@ macOS、Linux 和 WSL 常用 [nvm-sh](https://github.com/nvm-sh/nvm)，原生 Wi
 | 查看可安装版本 | `nvm ls-remote` | `nvm list available` |
 | 选择版本 | `nvm use 22` | `nvm use` 后接已安装的完整版本号 |
 
-`nvm alias default 22` 用于设置 nvm-sh 的默认版本。`nvm proxy` 和 `nvm node_mirror` 属于 nvm-windows 的配置命令。服务器上安装 Node.js 还可以参考[阿里云 ECS 部署指南](https://help.aliyun.com/zh/ecs/user-guide/manually-deploy-a-node-js-environment?spm=a2c4g.11186623.help-menu-25365.d_0_11_4_6_1.4d8d5a25582qkk)。
+`nvm alias default 22` 用于设置 nvm-sh 的默认版本。nvm-windows 用 `nvm proxy` 设置代理，用 `nvm node_mirror` 指定下载镜像，例如 [npmmirror 的 Node.js 目录](https://npmmirror.com/mirrors/node/)。服务器上安装 Node.js 还可以参考[阿里云 ECS 部署指南](https://help.aliyun.com/zh/ecs/user-guide/manually-deploy-a-node-js-environment?spm=a2c4g.11186623.help-menu-25365.d_0_11_4_6_1.4d8d5a25582qkk)。
