@@ -2,7 +2,9 @@
 title: 计算机知识库
 slug: /overview
 date: 2026-09-06
-update_date: 2026-11-26
+update_date:
+  - 2026-11-26
+  - 2026-12-24
 draft: false
 author: JackyLee
 tags:
@@ -16,7 +18,7 @@ comment: true
   - [数据库原理](docs/theory/database/index.md)
 - [语言](lang/index)
 - [应用与工具](docs/app/index.md)
-- [开发框架与库](docs/framework/index.md)
+- [个人博客框架选择](post/personal-blog-frameworks.md)
 - [工具比较](docs/compare/index.md)
 - [解决方案](docs/solution/index.md)
   - [自部署](docs/solution/self-hosted/index.md)

@@ -2,7 +2,9 @@
 title: 服务器备份工具对比与选择
 description: 对比 restic、Borg、Duplicati、GoBackup 和 Backrest，根据备份内容、存储位置和管理方式选择个人服务器的备份工具。
 date: 2026-09-01
-update_date: 2026-12-24
+update_date:
+  - 2026-09-05
+  - 2026-12-24
 draft: false
 author: JackyLee
 tags: [服务器, 备份]
