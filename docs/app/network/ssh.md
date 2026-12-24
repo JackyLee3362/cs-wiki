@@ -9,7 +9,11 @@ tags:
 categories:
   - wiki/命令行
 comment: false
-update_date: 2026-10-09
+update_date:
+  - 2026-08-15
+  - 2026-08-16
+  - 2026-10-09
+  - 2026-12-25
 ---
 
 ## 安装与验证
@@ -34,6 +38,25 @@ ssh -v user@server.example.com
 ```
 
 主机和端口为占位示例。首次连接时，核对服务器提供的主机密钥指纹再接受提示。Connection refused 通常应检查服务和端口；Permission denied 应检查账号与认证方式。
+
+## 使用 scp 和 sftp 传输文件
+
+从本地上传文件到远程目录，或从远程下载到本地目录：
+
+```sh
+scp ./report.txt user@server.example.com:~/uploads/
+scp user@server.example.com:~/reports/report.txt ./downloads/
+```
+
+目标目录需要提前存在。首次连接时先核对主机密钥指纹；使用非默认 SSH 端口可加大写 `-P 2222`。覆盖已有文件前先确认目标路径。具体参数见 [scp 手册](https://man.openbsd.org/scp)。
+
+需要交互式操作时可以使用 sftp：
+
+```sh
+sftp user@server.example.com
+```
+
+连接后用 `pwd` 查看远程目录、`lpwd` 查看本地目录，使用 `put report.txt` 上传或 `get report.txt` 下载，完成后输入 `exit`。文件读写权限由远程账户和目标目录控制。参见 [sftp 手册](https://man.openbsd.org/sftp)。
 
 ## 密钥登录
 

@@ -50,7 +50,7 @@ comment: true
 - [Cryptomator](post/2026/2026-10-03-cryptomator-encrypted-sync.md)：云盘文件客户端加密。
 - [Signal](docs/app/communication/signal.md)：默认端到端加密的开源聊天软件。
 - [World Monitor](docs/app/information/worldmonitor.md) 与 [TrendRadar](docs/app/information/trendradar.md)：资讯聚合与热点追踪。
-- [Ansible](docs/app/ops/ansible.md)：批量配置与自动化运维。
+- [Ansible](post/2026/2026-10-03-ansible-batch-config.md)：批量配置与自动化运维。
 - [Squid](docs/app/network/squid.md) 与 [Privoxy](docs/app/network/privoxy.md)：正向代理与请求过滤。
 - [Mihomo](docs/app/network/mihomo.md)：代理内核使用与发行文件选型。
 - [Harbor](post/2026/2026-10-03-harbor-image-publish.md)：私有镜像仓库与制品管理。

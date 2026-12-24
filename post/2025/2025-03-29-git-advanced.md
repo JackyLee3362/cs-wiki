@@ -3,6 +3,7 @@ title: Git 进阶
 description: 复现一次合并冲突，练习恢复分支，再按改动所处的位置选择储藏、摘取、撤销和变基。
 date: 2025-03-29
 update_date:
+  - 2024-04-03
   - 2025-03-29
   - 2025-09-23
   - 2025-11-14
@@ -98,6 +99,8 @@ git rebase origin/main
 ### 还没有提交
 
 如果目标分支尚不存在，在当前位置执行 `git switch -c docs/draft` 即可。未提交的内容还在，接下来可以照常检查并提交。
+
+切换到已有分支时，如果未提交的改动与目标分支不冲突，Git 可能允许切换并把这些改动留在工作区。它们不属于某个分支的提交；切换后仍要确认文件状态。如果切换会覆盖改动，Git 通常会拒绝操作。
 
 如果目标分支已经存在，而且 Git 提示切换会覆盖本地修改，可以先储藏。假设你在 `main` 上误写了要交给 `docs/weekday` 的草稿。
 
@@ -196,6 +199,23 @@ git submodule status
 克隆时也可直接加 `--recurse-submodules`。在主仓库切换分支后再次执行更新，子模块会检出主仓库记录的版本。先检查其中有没有尚未提交的修改。
 
 要为项目增加依赖，用 `git submodule add 仓库地址 路径`，检查并提交 `.gitmodules` 和对应路径。要从项目移除一个子模块，先备份本地工作，再用 `git rm -- 子模块路径` 并审查暂存差异。其他子模块仍然依赖同一个 `.gitmodules`，不要直接删掉整份配置。参见 [git submodule](https://git-scm.com/docs/git-submodule)。
+
+## 克隆指定分支和选择连接方式
+
+接手项目时只想检出某个分支，可以在克隆时指定分支名。
+
+```sh
+git clone --branch develop https://example.org/team/project.git
+```
+
+上面的命令会检出远程的 `develop`。如果还希望只获取该分支的历史，可按需加上 `--single-branch`。这种选择会影响后续默认获取的远程跟踪分支；需要其他分支时，应按仓库情况调整获取配置。完整选项见 [git clone](https://git-scm.com/docs/git-clone)。
+
+选择 HTTPS 还是 SSH，要看服务器支持的地址和认证配置。
+
+- HTTPS 常用于公开仓库的匿名读取；私有仓库读取和推送通常仍需认证，凭据形式由服务商决定。
+- SSH 使用 SSH 协议，通常通过密钥或其他 SSH 认证方式登录。公开仓库也可能允许匿名读取，实际权限以服务端配置为准。
+
+可以用 `git remote -v` 查看当前仓库地址。两种方式都受仓库权限约束，选择前检查团队的访问方式与凭据要求。见 [Git 远程仓库协议](https://git-scm.com/book/en/v2/Git-on-the-Server-The-Protocols)和 [Git 凭据文档](https://git-scm.com/docs/gitcredentials)。
 
 ## 清理过期的远程分支记录
 

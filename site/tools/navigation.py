@@ -9,19 +9,19 @@ from content import source_key
 # Match the most specific source path so custom public URLs never change classification.
 SECTIONS = [
   ['development', '开发', [
-    ['languages', '编程语言', ['lang']],
+    ['languages', '编程语言', ['lang', 'post/spock-unit-testing']],
     ['frameworks', '框架与后端', ['framework', 'app/server', 'work/microservices']],
     ['git', 'Git 与代码托管', ['app/git', 'post/git-basics', 'post/git-advanced']],
     ['editors', '编辑器与 IDE', ['app/editor', 'app/vscode', 'app/devtools/idea', 'app/devtools/compare-code-editor']],
     ['devtools', '开发工具与构建', ['app/devtools', 'app/android', 'post/java-service-troubleshooting', 'software/moc-api-收集',
                                'post/multi-language-version-management']],
-    ['websites', '博客与建站', ['app/blog', 'post/personal-blog-frameworks']],
-    ['projects', '项目与源码', ['skill', 'solution/open-project-structure-best-practice']],
+    ['websites', '博客与建站', ['app/blog', 'post/personal-blog-frameworks', 'post/hugo-quickstart']],
+    ['projects', '项目与源码', ['skill', 'post/open-source-project-docs']],
     ['career', '开发经验与阅读', ['work']],
   ]],
   ['data', '数据', [
     ['sql', 'SQL', ['lang/sql']],
-    ['databases', '数据库', ['app/database', 'work/redis']],
+    ['databases', '数据库', ['app/database', 'work/redis', 'post/mysql-source-debugging']],
     ['clients', '数据库客户端与管理', ['app/database-cli']],
     ['analysis', '分析与可视化', ['app/science', 'software/moc-data-analystic-数据分析', 'post/technical-diagram-tools']],
   ]],
@@ -31,7 +31,7 @@ SECTIONS = [
     ['terminal', '终端与命令行', ['app/terminal', 'software/moc-tool-cmd', 'post/dotfiles-tools']],
     ['network', '网络与代理', ['app/network', 'solution/squid-restricted-proxy']],
     ['containers', '容器与镜像', ['app/container', 'post/harbor-image-publish', 'post/docker-compose-502']],
-    ['hosting', '部署与监控', ['app/ops', 'solution']],
+    ['hosting', '部署与监控', ['app/ops', 'post/ansible-batch-config', 'solution']],
     ['backup', '备份与同步', ['app/backup', 'app/cloud-storage', 'post/cryptomator-encrypted-sync',
                          'post/server-backup-tools', 'post/personal-cloud-storage']],
     ['security', '安全与加密', ['app/security', 'post/personal-password-managers']],

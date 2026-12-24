@@ -39,6 +39,5 @@ update_date:
 
 ## 站内说明与实践
 
-- [Ansible 应用说明](docs/app/ops/ansible.md)
-- [Playbook 批量下发配置](docs/solution/ansible-batch-config.md)
+- [Ansible：使用 Playbook 批量下发配置](post/2026/2026-10-03-ansible-batch-config.md)
 - [Linux 定时任务运维手册](post/2026/2026-09-12-linux-scheduled-task-operations.md)

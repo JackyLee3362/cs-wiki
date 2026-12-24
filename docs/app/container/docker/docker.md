@@ -8,7 +8,11 @@ tags:
 categories:
   - 命令行
 comment: true
-update_date: 2026-10-09
+update_date:
+  - 2025-02-26
+  - 2026-08-15
+  - 2026-10-09
+  - 2026-12-25
 ---
 
 ## 安装与验证
@@ -57,6 +61,20 @@ sudo docker volume ls
 
 多服务应用可在 compose.yaml 中记录镜像、端口和挂载，再通过 docker compose up -d 启动。
 
+
+## 将镜像保存为文件并导入
+
+在已有镜像的机器上导出，再将文件传到另一台已安装 Docker 的机器导入：
+
+```sh
+docker image save -o app-image.tar example/app:1.0
+docker image load -i app-image.tar
+docker image ls example/app
+```
+
+这里演示的是镜像导出和导入。容器运行状态、命名卷和绑定挂载的数据需要分别处理；迁移前确认目标机器的系统架构与镜像兼容。参考 [docker image save](https://docs.docker.com/reference/cli/docker/image/save/) 和 [docker image load](https://docs.docker.com/reference/cli/docker/image/load/)。
+
+Compose 项目可以使用 `docker compose logs -f 服务名` 查看日志，按 Ctrl+C 退出；需要在已有容器内排查时可按实际情况执行 `docker exec -it 容器名 sh`，前提是镜像中包含 shell。关闭项目时，`docker compose down` 会移除项目容器和网络；加 `-v` 还会移除 Compose 声明的命名卷及容器挂载的匿名卷，可能导致数据丢失，参见 [Compose down](https://docs.docker.com/reference/cli/docker/compose/down/)。
 
 ## Docker 基本概念
 

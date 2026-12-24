@@ -24,7 +24,7 @@ comment: true
 ## 工具实践
 
 - [Cryptomator：加密同步与恢复检查](post/2026/2026-10-03-cryptomator-encrypted-sync.md)
-- [Ansible：使用 Playbook 批量下发配置](docs/solution/ansible-batch-config.md)
+- [Ansible：使用 Playbook 批量下发配置](post/2026/2026-10-03-ansible-batch-config.md)
 - [Squid：配置受限的本地正向代理](docs/solution/squid-restricted-proxy.md)
 - [Harbor：私有镜像推送与验证](post/2026/2026-10-03-harbor-image-publish.md)
 - [Linux 定时任务运维手册](post/2026/2026-09-12-linux-scheduled-task-operations.md)
@@ -32,5 +32,5 @@ comment: true
 - [Java 编码与工程规范](docs/solution/java-code-rules.md)
 - [Java 服务变慢了，如何用 JDK 自带工具排查？](post/2025/2025-09-05-java-service-troubleshooting.md)
 - [macOS 内存管理与排查流程](docs/solution/macos-memory-manage-sop.md)
-- [开源项目目录与文档规范](docs/solution/open-project-structure-best-practice.md)
+- [开源项目文档应该怎么写？](post/2026/2026-02-14-open-source-project-docs.md)
 - [工具资料采集与 AI 报告流水线](docs/solution/tool-research-pipeline.md)
