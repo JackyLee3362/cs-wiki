@@ -29,7 +29,7 @@ npm run preview
 
 只在 `docs/` 写正文，无需 MDX。修改和新增条目按[贡献指南](CONTRIBUTING.md)填写元数据、链接和引用。`site/src/content/docs/`、`site/.wiki/` 由工具自动生成，手动改动会在重新生成时丢失。只发布 `site/dist/`，不要将生成的 Markdown、内部清单和报告同步到网站。
 
-- 首页保留处理器与电路板动画，点击「进入知识库」进入 `docs/index.md` 对应的 `/overview/`。使用顶部搜索或 Ctrl/Cmd + K 查询中英文内容。
+- 首页使用 Starlight 内置的 `splash` 布局和 `hero` 标题区。点击「进入知识库」打开总览 `/overview/`，也可以直接选择分类。使用顶部搜索或 Ctrl/Cmd + K 查询中英文内容。
 - `docs/theory/` 汇集基础课程和按主题归档的概念。顶部「基础」提供数据结构、计算机网络、计算机组成原理、操作系统和数据库原理入口。用 `_category_.json` 配置章节中文名和顺序。
 - `docs/lang/` 按语言组织，`docs/solution/self-hosted/` 按应用整理 compose.yaml、启动、备份恢复、运维和踩坑记录，`docs/work/` 记录工作中遇到的问题。生产导航排除没有公开页面的分组。
 - 站内引用写成 `[数据库原理](docs/theory/database/index.md)`。构建时按源文件解析为网页地址。目标缺失或在生产中指向草稿时保留链接文字。`link-migration-report.json` 记录历史迁移中待核对的目标和候选文件。

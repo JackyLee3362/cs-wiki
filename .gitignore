@@ -37,3 +37,7 @@ site/.astro/
 site/.wiki/
 site/dist/
 site/src/content/docs/
+site/*
+
+# codegraph
+.codegraph
