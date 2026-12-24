@@ -120,6 +120,16 @@ test('a relative suffix must match exactly one source and explicit project paths
   assert.deepEqual(collect(transform(input, { pages: () => extra }), 'link').map(node => node.url), ['./asset.pdf']);
 });
 
+test('the original overview index remains available without duplicating the main navigation', async () => {
+  const renderer = await createMarkdownProcessor({
+    syntaxHighlight: false,
+    remarkPlugins: [[wikiMarkdown, { pages, production: true }]],
+  });
+  const input = '导言\n\n- [语言](docs/lang/index.md)\n\n## 入门\n\n步骤';
+  const { code } = await renderer.render(input, { fileURL: new URL('file:///repo/site/src/content/docs/index.md') });
+  assert.match(code, /<details>.*导言.*href="\/lang\/".*<\/details>.*<h2.*入门/s);
+});
+
 test('Astro renderer escapes diagram content and keeps the reference target and fragment', async () => {
   const renderer = await createMarkdownProcessor({
     syntaxHighlight: false,

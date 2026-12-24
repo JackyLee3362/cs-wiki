@@ -1,5 +1,6 @@
 ---
 import PageTitle from '@astrojs/starlight/components/PageTitle.astro';
+import TopicDirectory from './TopicDirectory.astro';
 import { pages, tags } from '../../.wiki/manifest.json';
 const { entry } = Astro.locals.starlightRoute;
 const source = pages.find(page => page.id === entry.id)?.source;
@@ -10,6 +11,7 @@ const companion = dir && source === dir + '/index.md'
 const pageTags = tags.filter(tag => tag.pages.includes(entry.id));
 ---
 {Astro.url.pathname !== '/' && <PageTitle />}
+{entry.id === 'overview' && <TopicDirectory />}
 {companion && <a href={'/' + companion.id + '/'}>阅读《{companion.title}》专题笔记 →</a>}
 {pageTags.length > 0 && (
   <nav aria-label="本文标签" data-pagefind-ignore>

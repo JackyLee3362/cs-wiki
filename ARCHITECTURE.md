@@ -75,15 +75,15 @@ wiki 不重复维护比较结论或完整实践流程；compare 不复制工具�
 
 以上为待执行方案，本轮未搬迁 work；issue 已收录常见问题文章，lang 已完成合并。迁移直接更新站内引用和导航，不设置旧网址兼容入口。
 
-## 大类命名建议
+## 站点导航
 
-建议 `wiki / decisions / guides`，对应知识、选型和实践。`decisions` 比 compare 更强调选择结论，`guides` 能覆盖部署、任务步骤和排查；现有 compare、solution 暂不改名。
+首页、顶部菜单、总览和侧栏共用六个主题。基础沿用 `theory/` 的课程目录、入口和顺序。开发包含语言、框架、Git 和开发工具。数据包含 SQL、数据库产品和分析工具。运维包含系统、网络、容器和备份。AI 收录工具、工作流和模型资料。应用包含浏览器、笔记、文件和影音工具。
 
-`doc`、`article` 和 `post` 是文体名称，无法区分三类职责。若更喜欢“专题分析＋实战手册”，可选 `wiki / analysis / handbook`；正式改名时同步迁移所有引用。
+[分类规则](site/tools/topics.mjs)按源文件路径匹配，具体文件优先于目录，子目录优先于父目录。新增文章沿用所在目录的主题。例如 `lang/` 归开发，`lang/sql/` 归数据，`theory/database/` 仍在基础。分组只影响导航，不改变文章地址。空分组自动隐藏，只有一篇文章时总览和顶部菜单直接链接到文章。
 
 ## 站点生成与发布
 
-- `docs/` 是唯一正文目录。根目录通过 npm 工作区运行 [site](site/package.json)，Node.js 24 和一份根锁文件供本地与 CI 共用。
+- `docs/` 是唯一正文目录。站点构建独立放在 [site/](site/package.json)。本地与 CI 都在该目录使用 Node.js 24 和同一份 [依赖锁文件](site/package-lock.json)。
 - [生成器](site/tools/prepare.mjs)按[内容规则](site/tools/content.mjs)读取 YAML、分类配置和实际目录。开发模式展示草稿，生产先过滤再生成。只有被引用的本地图片随对应文档进入生成目录。正文只改动时开发服务更新单页，路径、可见性和导航变化会触发重建。
 - [站点配置](site/astro.config.mjs)启用 Starlight、中文搜索、数学公式和按需图表。[链接插件](site/tools/markdown.mjs)将项目路径转换成最终网址。[导航](site/src/navigation.ts)按栏目和课程收起无关分组。当前存在的 `software/`、`system/` 等目录按实收录。上面的分类规划不作为公开页面清单。
 - `/` 展示独立首页，`/overview/` 对应总览。计算机网络和计算机组成原理的旧地址保留专题正文，课程目录使用 `/chapters/` 子路径。操作系统旧地址保留课程目录，同名正文使用 `/theory/operating-system/operating-system/`。变更路径时核对当前线上对应的内容和锚点。

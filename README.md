@@ -6,20 +6,21 @@
 
 ## 本地开发
 
-使用 Node.js 24，与 CI 保持一致。所有命令都在仓库根目录运行。站点是 npm 工作区 `site/`，依赖统一由根目录的 `package-lock.json` 锁定。
+日常写作只需编辑 `docs/`。本地开发和构建使用 Node.js 24，依赖由 `site/package-lock.json` 锁定。首次运行或锁文件变化时执行 `npm ci`。
 
 ```sh
+cd site
 npm ci
-npm start
+npm run dev
 ```
 
-浏览器打开终端提示的本机地址。开发模式包含草稿，请勿将开发服务暴露到公网。搜索需要生产索引，可在停止开发服务后运行以下命令。
+浏览器打开终端提示的本机地址。开发模式包含草稿，请勿将开发服务暴露到公网。搜索需要生产索引，停止开发服务后，在 `site/` 中运行以下命令。
 
 ```sh
 npm test
 npm run build
 npm run verify
-npm run serve
+npm run preview
 ```
 
 本地修改正文后页面会自动刷新，新增、改名、改分类或草稿状态时会重启开发服务。生产预览使用 `site/dist/`，请用首页、文档总览、中文路径及搜索结果检查发布效果。修改内容后重新构建再验证。

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { createManifest, parsePage, renderSource, buildSidebar } from './content.mjs';
+import { createManifest, parsePage, renderSource } from './content.mjs';
+import { buildNavigation } from './topics.mjs';
 import { auditLinks, localImages } from './markdown.mjs';
 
 const site = path.resolve(import.meta.dirname, '..');
@@ -63,11 +64,11 @@ export function prepare(development = false) {
   const { pages, categories } = readSources();
   const manifest = createManifest(pages, development);
   const visible = pages.filter(page => development || !page.draft);
-  const sidebar = buildSidebar(manifest.pages, categories);
+  const { sidebar, topics } = buildNavigation(manifest.pages, categories);
   clean();
   for (const page of visible) writePage(page);
   const mermaid = development || visible.some(page => /(?:`{3,}|~{3,})\s*mermaid\b/.test(page.body));
-  write(path.join(cache, 'manifest.json'), JSON.stringify({ ...manifest, sidebar, mermaid }));
+  write(path.join(cache, 'manifest.json'), JSON.stringify({ ...manifest, sidebar, topics, mermaid }));
   // Include unpublished targets only in the server-side resolver to detect ambiguous links.
   const lookup = pages.map(({ source, id, title, draft }) => ({ source, id, title, draft }));
   write(path.join(cache, 'resolver.json'), JSON.stringify({ pages: lookup, production: !development }));

@@ -1,0 +1,85 @@
+---
+import { Icon } from '@astrojs/starlight/components';
+import { pages, topics } from '../../.wiki/manifest.json';
+---
+<nav class="directory" aria-label="按主题浏览" data-pagefind-ignore>
+  {pages.some(page => page.id === 'theory') && (
+    <section>
+      <h2>基础</h2>
+      <a class="group" href="/theory/">理论与原理总览 <Icon name="right-arrow" /></a>
+    </section>
+  )}
+  {topics.map(topic => (
+    <section id={topic.id}>
+      <h2>{topic.label}</h2>
+      <div class="groups">
+        {topic.groups.map(group => (
+          <a class="group" href={group.href}>
+            {group.label}
+            {group.items.length === 1 ? <Icon name="right-arrow" /> : <span>{group.items.length}</span>}
+          </a>
+        ))}
+      </div>
+      {topic.groups.filter(group => group.items.length > 1).map(group => (
+        <div class="articles" id={group.id} tabindex="-1">
+          <div class="heading">
+            <h3>{group.label}</h3>
+            <a href={'#' + topic.id}>收起 <Icon name="up-caret" /></a>
+          </div>
+          <ul>
+            {group.items.map(item => <li><a href={'/' + item.id + '/'}>{item.label}</a></li>)}
+          </ul>
+        </div>
+      ))}
+    </section>
+  ))}
+</nav>
+
+<script>
+  // Same-page topic links don't reload the page, so close the mobile sidebar explicitly.
+  const sidebar = document.getElementById('starlight__sidebar');
+  sidebar?.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('a[href^="/overview/#"]')) {
+      sidebar.hidePopover?.();
+    }
+  });
+</script>
+
+<style>
+  .directory { margin-top: 1.25rem; }
+  section, .articles { scroll-margin-top: calc(var(--sl-nav-height) + 1rem); }
+  section {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    align-items: start;
+    gap: .75rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--sl-color-hairline-light);
+  }
+  h2 { font-size: 1.1rem; line-height: 2.2rem; }
+  h3 { font-size: 1rem; }
+  section:target h2, a:hover { color: var(--sl-color-text-accent); }
+  .groups { display: flex; flex-wrap: wrap; gap: .5rem; }
+  a { color: var(--sl-color-gray-1); text-decoration: none; }
+  .group, .heading a { display: inline-flex; align-items: center; gap: .5rem; font-size: var(--sl-text-sm); }
+  .group {
+    justify-self: start;
+    min-height: 2.2rem;
+    padding-inline: .75rem;
+    background: var(--sl-color-gray-6);
+    border-radius: .45rem;
+  }
+  .group:hover { background: var(--sl-color-accent-low); }
+  span { color: var(--sl-color-gray-3); font-size: .8rem; }
+  .articles { display: none; grid-column: 1 / -1; }
+  .articles:target { display: block; padding: 1rem; border-left: 3px solid var(--sl-color-accent); }
+  .heading { display: flex; align-items: center; justify-content: space-between; }
+  ul { padding: 0; margin-top: .75rem; list-style: none; columns: 14rem 2; column-gap: 1.5rem; }
+  li { break-inside: avoid; }
+  li a { display: block; padding-block: .25rem; overflow-wrap: anywhere; }
+  li a:hover { text-decoration: underline; }
+  @media (width < 32rem) {
+    section { grid-template-columns: 1fr; gap: .35rem; }
+    .articles:target { padding: .75rem; }
+  }
+</style>

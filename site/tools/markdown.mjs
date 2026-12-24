@@ -154,5 +154,19 @@ export function wikiMarkdown({ pages, production = process.env.NODE_ENV === 'pro
     const links = inspect(tree, source, list);
     headings(tree, page.title);
     transform(tree, links, production);
+    // The topic directory replaces the old list visually. Keep its links and introduction accessible.
+    if (source === 'docs/index.md') {
+      const end = tree.children.findIndex(node => node.type === 'heading');
+      const intro = tree.children.slice(0, end);
+      if (end > 0 && intro.some(node => node.type === 'list')) {
+        tree.children.splice(0, end, {
+          type: 'overviewIndex', data: { hName: 'details' },
+          children: [
+            { type: 'paragraph', data: { hName: 'summary' }, children: [{ type: 'text', value: '原目录与说明' }] },
+            ...intro,
+          ],
+        });
+      }
+    }
   };
 }

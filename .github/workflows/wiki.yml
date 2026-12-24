@@ -26,10 +26,14 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
-      - run: npm run verify
+          cache-dependency-path: site/package-lock.json
+      - name: Install, test and build the site
+        working-directory: site
+        run: |
+          npm ci
+          npm test
+          npm run build
+          npm run verify
       - id: package
         run: |
           tar -C site/dist -czf wiki.tar.gz .

@@ -1,14 +1,7 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { Icon } from '@astrojs/starlight/components';
-import { pages } from '../../.wiki/manifest.json';
-
-const topics = [
-  ['theory', '基础原理'],
-  ['lang', '编程语言'],
-  ['app', '应用与工具'],
-  ['solution', '解决方案'],
-].filter(([id]) => pages.some(page => page.id === id));
+import { pages, topics } from '../../.wiki/manifest.json';
 ---
 <StarlightPage frontmatter={{
   title: '首页',
@@ -25,7 +18,8 @@ const topics = [
       <p class="subtitle">从基础原理到动手实践，<br />让知识相互连接。</p>
       <a class="enter" href="/overview/">进入知识库 <Icon name="right-arrow" size="1.35em" /></a>
       <nav aria-label="常用栏目">
-        {topics.map(([id, label]) => <a href={`/${id}/`}>{label}</a>)}
+        {pages.some(page => page.id === 'theory') && <a href="/theory/">基础原理</a>}
+        {topics.map(({ id, label }) => <a href={`/overview/#${id}`}>{label}</a>)}
       </nav>
     </div>
   </section>
@@ -109,9 +103,9 @@ const topics = [
     .intro { padding: 4rem 1rem 0; margin: 0 auto auto; text-align: center; }
     .eyebrow, nav { justify-content: center; }
     .eyebrow { font-size: .65rem; }
-    nav { gap: .45rem; }
-    nav a { font-size: .78rem; }
-    nav a + a::before { margin-right: .45rem; }
+    nav { --spacing: clamp(.25rem, 2vw, .55rem); gap: var(--spacing); }
+    nav a { font-size: .8rem; padding-block: .5rem; }
+    nav a + a::before { margin-right: var(--spacing); }
     h1 { font-size: min(12.5vw, 4rem); }
     .enter { margin: 1.7rem 0 1.45rem; }
     canvas { mask-image: linear-gradient(transparent 46%, black 63%); }

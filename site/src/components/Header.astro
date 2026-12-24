@@ -3,7 +3,7 @@ import { Icon } from '@astrojs/starlight/components';
 import Search from '@astrojs/starlight/components/Search.astro';
 import SocialIcons from '@astrojs/starlight/components/SocialIcons.astro';
 import ThemeSelect from '@astrojs/starlight/components/ThemeSelect.astro';
-import { pages } from '../../.wiki/manifest.json';
+import { pages, topics } from '../../.wiki/manifest.json';
 
 const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
 const available = new Set(pages.map(page => page.id));
@@ -15,47 +15,33 @@ const sections = [
     ['theory/computer-organization/chapters', '计算机组成原理'],
     ['theory/operating-system', '操作系统'],
     ['theory/database', '数据库原理'],
-  ] },
-  { label: '语言', links: [
-    ['lang', '语言总览'],
-    ['lang/python', 'Python'],
-    ['lang/java', 'Java'],
-    ['lang/cpp', 'C++'],
-    ['lang/go', 'Go'],
-    ['lang/javascript', 'JavaScript'],
-    ['lang/rust', 'Rust'],
-    ['lang/html', 'HTML'],
-    ['lang/css', 'CSS'],
-  ] },
+  ].filter(([id]) => available.has(id)).map(([id, label]) => ({ href: `/${id}/`, label })) },
+  ...topics.map(topic => ({
+    label: topic.label,
+    links: [
+      { href: `/overview/#${topic.id}`, label: `${topic.label}总览` },
+      ...topic.groups.map(({ href, label }) => ({ href, label })),
+    ],
+  })),
 ];
-const shortcuts = [
-  ['app', '应用与工具'],
-  ['compare', '工具比较'],
-  ['solution', '解决方案'],
-  ['work', '工作'],
-  ['tags', '标签'],
-].filter(([id]) => id === 'tags' || available.has(id));
 
-const current = (id: string) => Astro.url.pathname === '/' + id + '/' ? 'page' : undefined;
+const current = (href: string) => Astro.url.pathname === href ? 'page' : undefined;
 ---
 <div class="wiki-header">
   <a class="brand" href={siteTitleHref}>
     <img src="/favicon.svg" width="31" height="31" alt="" />{siteTitle}
   </a>
   <nav aria-label="知识库导航" class="print:hidden" id="wiki-nav">
-    <a href="/overview/" aria-current={current('overview')}>总览</a>
-    {sections.map(({ label, links }) => {
-      const items = links.filter(([id]) => available.has(id));
-      return items.length > 0 && (
-        <details name="categories">
-          <summary>{label}<Icon name="down-caret" size="1.25em" /></summary>
-          <div class="dropdown">
-            {items.map(([id, title]) => <a href={`/${id}/`} aria-current={current(id)}>{title}</a>)}
-          </div>
-        </details>
-      );
-    })}
-    {shortcuts.map(([id, label]) => <a href={`/${id}/`} aria-current={current(id)}>{label}</a>)}
+    <a href="/overview/" aria-current={current('/overview/')}>总览</a>
+    {sections.map(({ label, links }) => links.length > 0 && (
+      <details name="categories">
+        <summary>{label}<Icon name="down-caret" size="1.25em" /></summary>
+        <div class="dropdown">
+          {links.map(link => <a href={link.href} aria-current={current(link.href)}>{link.label}</a>)}
+        </div>
+      </details>
+    ))}
+    <a href="/tags/" aria-current={current('/tags/')}>标签</a>
   </nav>
   <div class="tools print:hidden">
     <Search />
@@ -78,6 +64,9 @@ const current = (id: string) => Astro.url.pathname === '/' + id + '/' ? 'page' :
   toggle.addEventListener('click', () => {
     toggle.setAttribute('aria-expanded', String(menu.classList.toggle('expanded')));
     if (menu.classList.contains('expanded')) menu.querySelector('a')?.focus();
+  });
+  menu.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('a')) close();
   });
   menu.addEventListener('focusout', event => {
     if (event.relatedTarget instanceof Node && !menu.contains(event.relatedTarget) && event.relatedTarget !== toggle) close();
@@ -113,6 +102,9 @@ const current = (id: string) => Astro.url.pathname === '/' + id + '/' ? 'page' :
     padding: .5rem;
   }
   .dropdown { position: absolute; top: calc(100% + .75rem); left: -.75rem; min-width: 10rem; }
+  @media (width >= 68rem) {
+    .dropdown { max-height: calc(100dvh - var(--sl-nav-height) - 1rem); overflow: auto; }
+  }
   .dropdown a, .expanded > a, .expanded summary { display: block; padding: .5rem .8rem; border-radius: .45rem; }
   .dropdown a:hover, .expanded > a:hover { background: var(--sl-color-gray-6); }
   .tools { flex: 1; justify-content: flex-end; gap: 1.2rem; margin-inline-start: auto; }

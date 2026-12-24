@@ -36,14 +36,14 @@
 
 1. 找到已有条目及相邻分类，确认修改范围。
 2. 完成内容和必要的索引、链接更新。
-3. 文字修改检查格式与链接。站点或解析逻辑修改运行测试、生产构建和产物验证，涉及页面和搜索时再运行 `npm run serve` 预览。
+3. 文字修改检查格式与链接。站点或解析逻辑修改运行测试、生产构建和产物验证，涉及页面和搜索时再运行 `npm --prefix site run preview` 预览。
 4. 说明修改文件、验证结果及发布状态；保存源码不表示网站已发布。
 
 ```sh
 git diff --check
-npm test
-npm run build
-npm run verify
+npm --prefix site test
+npm --prefix site run build
+npm --prefix site run verify
 ```
 
 以上命令按修改影响选择，不要求每次文字修改执行全部检查。
