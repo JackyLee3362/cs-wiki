@@ -9,6 +9,24 @@ from navigation import build_navigation
 
 
 class ContentTest(unittest.TestCase):
+    def test_archived_notes_are_only_drafts_and_keep_original_source(self):
+        with TemporaryDirectory() as root:
+            root = Path(root)
+            docs = root / "docs"
+            docs.mkdir()
+            archived = root / "draft/docs/app/example.md"
+            archived.parent.mkdir(parents=True)
+            archived.write_text("---\ntitle: 原公开文章\ndraft: false\n---\n正文")
+            blog = root / "draft/blog-note/2026/note.md"
+            blog.parent.mkdir(parents=True)
+            blog.write_text("---\ntitle: 博客草稿\n---\n正文")
+            pages, _ = read_sources(docs)
+            self.assertEqual(
+                [(p["source"], p["draft"]) for p in pages],
+                [("docs/blog-note/2026/note.md", True), ("docs/app/example.md", True)],
+            )
+            self.assertEqual(archived.read_text(), "---\ntitle: 原公开文章\ndraft: false\n---\n正文")
+
     def test_post_routes_and_backup_navigation(self):
         with TemporaryDirectory() as root:
             docs = Path(root) / "docs"

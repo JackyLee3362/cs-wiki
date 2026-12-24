@@ -85,16 +85,27 @@ def parse_page(source, text):
 
 
 def source_dirs(docs=DOCS):
-    return docs, docs.with_name("post")
+    return docs, docs.with_name("post"), docs.with_name("draft")
 
 
 def read_sources(docs=DOCS):
     pages, categories, routes = [], {}, {}
     for file in sorted(file for root in source_dirs(docs) for file in root.rglob("*.md")):
-        source = file.relative_to(docs.parent).as_posix()
+        relative = file.relative_to(docs.parent)
+        archived = relative.parts[0] == "draft"
+        if archived:
+            if len(relative.parts) < 3 or relative.parts[1] not in ("docs", "blog-note"):
+                continue
+            tail = Path(*relative.parts[2:]).as_posix()
+            source = ("docs/" if relative.parts[1] == "docs" else "docs/blog-note/") + tail
+        else:
+            source = relative.as_posix()
         if file.is_symlink():
             raise ValueError(f"不支持软链接正文 {source}")
         page = parse_page(source, file.read_text(encoding="utf-8"))
+        if archived:
+            page["draft"] = True
+            page["archive_source"] = relative.as_posix()
         key = page["id"].casefold()
         if key in routes:
             raise ValueError(f"重复路径 /{key}/ {routes[key]} 和 {source}")

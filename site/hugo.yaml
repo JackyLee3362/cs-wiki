@@ -23,7 +23,7 @@ markup:
     startLevel: 2
     endLevel: 4
 params:
-  description: 计算机基础、开发工具与实践笔记
+  description: 计算机基础理论与课程笔记
   navbar:
     logo:
       dark: images/logo-dark.svg

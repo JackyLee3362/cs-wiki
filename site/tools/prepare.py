@@ -27,7 +27,7 @@ def homepage(topics):
     return "\n\n".join([
         '{{< hextra/hero-container cols="1" >}}',
         '{{< hextra/hero-headline >}}计算机知识库{{< /hextra/hero-headline >}}',
-        '{{< hextra/hero-subtitle >}}计算机基础、开发工具与实践笔记{{< /hextra/hero-subtitle >}}',
+        '{{< hextra/hero-subtitle >}}计算机基础理论与课程笔记{{< /hextra/hero-subtitle >}}',
         '{{< hextra/hero-button text="进入知识库" link="/overview/" >}}',
         '{{< cards >}}\n' + "\n".join(cards) + '\n{{< /cards >}}',
         '{{< /hextra/hero-container >}}',
