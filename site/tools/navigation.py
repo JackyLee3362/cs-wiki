@@ -3,6 +3,8 @@ import re
 from collections import defaultdict
 from math import inf
 
+from content import source_key
+
 
 # Match the most specific source path so custom public URLs never change classification.
 SECTIONS = [
@@ -11,7 +13,7 @@ SECTIONS = [
     ['frameworks', '框架与后端', ['framework', 'app/server', 'work/microservices']],
     ['git', 'Git 与代码托管', ['app/git']],
     ['editors', '编辑器与 IDE', ['app/editor', 'app/vscode', 'app/devtools/idea', 'app/devtools/compare-code-editor']],
-    ['devtools', '开发工具与构建', ['app/devtools', 'app/android', 'solution/java-process-debug-sop', 'software/moc-api-收集',
+    ['devtools', '开发工具与构建', ['app/devtools', 'app/android', 'post/java-service-troubleshooting', 'software/moc-api-收集',
                                'post/multi-language-version-management']],
     ['websites', '博客与建站', ['app/blog', 'post/personal-blog-frameworks']],
     ['projects', '项目与源码', ['skill', 'solution/open-project-structure-best-practice']],
@@ -21,17 +23,17 @@ SECTIONS = [
     ['sql', 'SQL', ['lang/sql']],
     ['databases', '数据库', ['app/database', 'work/redis']],
     ['clients', '数据库客户端与管理', ['app/database-cli']],
-    ['analysis', '分析与可视化', ['app/science', 'software/moc-data-analystic-数据分析']],
+    ['analysis', '分析与可视化', ['app/science', 'software/moc-data-analystic-数据分析', 'post/technical-diagram-tools']],
   ]],
   ['operations', '运维', [
     ['linux', 'Linux', ['system/linux', 'app/linux', 'solution/linux-scheduled-task-operations']],
     ['systems', '桌面系统与虚拟机', ['system', 'app/macos', 'app/windows']],
     ['terminal', '终端与命令行', ['app/terminal', 'software/moc-tool-cmd', 'post/dotfiles-tools']],
     ['network', '网络与代理', ['app/network', 'solution/squid-restricted-proxy']],
-    ['containers', '容器与镜像', ['app/container', 'solution/harbor-image-publish']],
+    ['containers', '容器与镜像', ['app/container', 'solution/harbor-image-publish', 'post/docker-compose-502']],
     ['hosting', '部署与监控', ['app/ops', 'solution']],
     ['backup', '备份与同步', ['app/backup', 'app/cloud-storage', 'solution/cryptomator-encrypted-sync',
-                         'post/server-backup-tools']],
+                         'post/server-backup-tools', 'post/personal-cloud-storage']],
     ['security', '安全与加密', ['app/security', 'post/personal-password-managers']],
   ]],
   ['ai', 'AI', [
@@ -45,7 +47,8 @@ SECTIONS = [
     ['files', '文件与文档', ['app/files', 'post/local-file-search']],
     ['media', '影音与图像', ['app/media', 'post/photo-management-tools']],
     ['communication', '通信与资讯', ['app/communication', 'app/information']],
-    ['productivity', '办公与效率', ['app/productivity', 'app/finance', 'app/input', 'software/moc-erp']],
+    ['productivity', '办公与效率', ['app/productivity', 'app/finance', 'app/input', 'software/moc-erp',
+                           'post/beancount-alipay-wechat']],
     ['software', '软件与工具合集', ['app', 'software']],
   ]],
 ]
@@ -125,7 +128,7 @@ def build_navigation(pages, categories):
     paths = {path: key for _, _, rules in SECTIONS for key, _, sources in rules for path in sources}
     groups = defaultdict(list)
     for page in pages:
-        path = page["source"].removeprefix("docs/").removesuffix(".md")
+        path = source_key(page["source"])
         while path and path not in paths:
             path = path.rpartition("/")[0]
         groups[paths.get(path)].append(page)

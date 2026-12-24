@@ -12,11 +12,12 @@ class ContentTest(unittest.TestCase):
     def test_post_routes_and_backup_navigation(self):
         with TemporaryDirectory() as root:
             docs = Path(root) / "docs"
-            posts = Path(root) / "post"
+            posts = Path(root) / "post/2026"
             docs.mkdir()
-            posts.mkdir()
-            (posts / "server-backup-tools.md").write_text("---\ntitle: 服务器备份工具对比与选择\n---\n")
-            (posts / "next.md").write_text("---\ndraft: true\n---\n# 下一篇")
+            posts.mkdir(parents=True)
+            (posts / "2026-09-01-server-backup-tools.md").write_text(
+                "---\ntitle: 服务器备份工具对比与选择\ndate: 2026-09-01\n---\n")
+            (posts / "2026-09-01-next.md").write_text("---\ndate: '2026-09-01'\ndraft: true\n---\n# 下一篇")
             pages, categories = read_sources(docs)
             self.assertEqual([(p["id"], p["draft"]) for p in pages],
                              [("post/next", True), ("post/server-backup-tools", False)])
@@ -26,6 +27,15 @@ class ContentTest(unittest.TestCase):
             (docs / "old.md").write_text("---\nslug: /post/server-backup-tools/\n---\n# 重复")
             with self.assertRaisesRegex(ValueError, "重复路径"):
                 read_sources(docs)
+
+    def test_post_filename_matches_date_and_english_slug(self):
+        text = "---\ntitle: 文章\ndate: 2025-09-23\n---\n"
+        self.assertEqual(parse_page("post/2025/2025-09-23-docker-compose-502.md", text)["id"],
+                         "post/docker-compose-502")
+        for name in ("article.md", "2026/2025-09-23-article.md", "2025/2025-09-24-article.md",
+                     "2025/2025-09-23-中文.md", "2025/2025-09-23-Bad_name.md"):
+            with self.subTest(name=name), self.assertRaisesRegex(ValueError, "博客"):
+                parse_page("post/" + name, text)
 
     def test_course_and_article_urls(self):
         self.assertEqual(route_id("docs/index.md"), "overview")
@@ -56,7 +66,7 @@ class ContentTest(unittest.TestCase):
         self.assertEqual(page["tags"], {"mac-os": "macOS", "ai": "AI"})
 
     def test_tag_urls_preserve_display_names(self):
-        page = parse_page("post/x.md", "---\ntags: [macOS, macos, CI/CD, app/gui, GitHub Actions, 备份]\n---\n# X")
+        page = parse_page("docs/x.md", "---\ntags: [macOS, macos, CI/CD, app/gui, GitHub Actions, 备份]\n---\n# X")
         self.assertEqual(page["tags"], {"mac-os": "macOS", "macos": "macos", "ci-cd": "CI/CD",
                                         "app-gui": "app/gui", "git-hub-actions": "GitHub Actions", "备份": "备份"})
         with self.assertRaisesRegex(ValueError, "无法生成标签网址"):

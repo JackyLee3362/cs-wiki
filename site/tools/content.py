@@ -2,6 +2,7 @@
 import json
 import re
 import unicodedata
+from datetime import date
 from pathlib import Path
 
 import yaml
@@ -20,10 +21,17 @@ for folder in ("app/git", "app/container/docker", "theory/artificial-intelligenc
 
 FRONT = re.compile(r"\A---[ \t]*\n(.*?)^---[ \t]*(?:\n|\Z)", re.S | re.M)
 MARKDOWN = MarkdownIt("commonmark").enable("table")
+POST_PATH = re.compile(r"post/([0-9]{4})/(\1-[0-9]{2}-[0-9]{2})-([a-z0-9]+(?:-[a-z0-9]+)*)\.md")
+
+
+def source_key(source):
+    """Ignore the archive date when matching blog URLs and navigation rules."""
+    post = POST_PATH.fullmatch(source)
+    return "post/" + post[3] if post else source.removeprefix("docs/").removesuffix(".md")
 
 
 def route_id(source, slug=None):
-    default = source.removeprefix("docs/").removesuffix(".md").removesuffix("/index")
+    default = source_key(source).removesuffix("/index")
     route = str(slug if slug is not None else LEGACY.get(source, default)).strip("/")
     route = unicodedata.normalize("NFC", route)
     if (not source.startswith(("docs/", "post/")) or not source.endswith(".md") or Path(source).name.startswith("_")
@@ -57,6 +65,11 @@ def parse_page(source, text):
     if not front and re.match(r"---[ \t]*\n", text):
         raise ValueError(f"{source} 缺少 YAML 结束标记")
     meta = (yaml.safe_load(front[1]) or {}) if front else {}
+    if source.startswith("post/"):
+        post = POST_PATH.fullmatch(source)
+        if not post or post[2] != str(meta.get("date")):
+            raise ValueError(f"{source} 博客路径应为 post/YYYY/YYYY-MM-DD-english-title.md，日期须与 date 一致")
+        date.fromisoformat(post[2])
     body = text[front.end():] if front else text
     title = (meta.get("title") or "").strip()
     heading = re.search(r"^#\s+(.+)$", body, re.M)
