@@ -170,6 +170,7 @@ def main_menu(topics):
         links = [(topic["label"] + "总览", "/overview/#" + topic["id"])]
         links.extend((group["label"], group["href"]) for group in topic["groups"])
         dropdown(topic["id"], topic["label"], links)
+    add("博客", url="https://jackylee3362.github.io/")
     add("标签", url="/tags/")
     add("搜索", params={"type": "search", "icon": "search"})
     add("GitHub", url="https://github.com/jackylee3362/cs-wiki", params={"icon": "github"})

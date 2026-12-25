@@ -40,7 +40,7 @@ class NavigationTest(unittest.TestCase):
         self.assertCountEqual([p["id"] for g in groups.values() for p in g["items"]], [p["id"] for p in pages])
         menu = main_menu(topics)
         self.assertEqual([m["name"] for m in menu if "parent" not in m],
-                         ["总览", "基础", "开发", "数据", "运维", "AI", "应用", "标签", "搜索", "GitHub"])
+                         ["总览", "基础", "开发", "数据", "运维", "AI", "应用", "博客", "标签", "搜索", "GitHub"])
         self.assertEqual(menu[-2]["params"]["type"], "search")
         self.assertIn("/theory/computer-network/chapters/", [m.get("url") for m in menu])
         self.assertIn("/overview/#git", [m.get("url") for m in menu])

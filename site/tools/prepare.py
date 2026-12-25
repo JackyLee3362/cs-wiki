@@ -116,6 +116,10 @@ def emit_content(output, visible, tags, navigation):
 def prepare(development=False, dependencies=True):
     cache = SITE / (".wiki-dev" if development else ".wiki")
     pages, categories = read_sources()
+    invalid = [p["source"] for p in pages if not p["draft"]
+               and p["source"] != "docs/index.md" and not p["source"].startswith("docs/theory/")]
+    if invalid:
+        raise ValueError(f"非理论文档不能公开：{', '.join(invalid[:5])}")
     visible = [p for p in pages if development or not p["draft"]]
     tags = {}
     for page in visible:

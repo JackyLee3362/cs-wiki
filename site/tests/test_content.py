@@ -4,11 +4,17 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from content import parse_page, read_sources, render_body, route_id
+from content import DOCS, parse_page, read_sources, render_body, route_id
 from navigation import build_navigation
 
 
 class ContentTest(unittest.TestCase):
+    def test_public_site_is_limited_to_theory(self):
+        pages, _ = read_sources(DOCS)
+        unexpected = [p["source"] for p in pages if not p["draft"]
+                      and p["source"] != "docs/index.md" and not p["source"].startswith("docs/theory/")]
+        self.assertEqual(unexpected, [])
+
     def test_archived_notes_are_only_drafts_and_keep_original_source(self):
         with TemporaryDirectory() as root:
             root = Path(root)
